@@ -29,7 +29,8 @@ A0_TO_A = {"sub_sigma": "sub_sigma_none", "multi_sigma": "multi_sigma_none",
            "sub_flux": "sub_flux_none", "multi_flux": "multi_flux_none",
            "full_sigma": "all_sigma_none"}
 HONDA_FLAVORS = {"numu", "numubar", "nue", "nuebar"}
-COLORS = {"A": "#257de0", "A0": "#f47230", "R=1": "#666666", "text": "#191919"}
+COLORS = {"A": "#257de0", "A0": "#f47230", "abl": "#00b894", "R=1": "#666666", "text": "#191919"}
+ABLATION = RESULTS / "agent_ablation.json"
 
 
 def wilson(k, n, z=1.96):
@@ -114,7 +115,42 @@ def analyze(a_path=RESULTS / "agent_runs.json", a0_path=RESULTS / "a0_baseline.j
         "per_template": per_template,
         "runs": rows,
     }
+    if ABLATION.exists():
+        summary["ablation_no_integrate"] = ablation_summary(json.loads(ABLATION.read_text()), sk, predicted)
     return summary, a, a0
+
+
+def common_range(sk, e_min, e_max):
+    """The part of [e_min, e_max] covered by BOTH Super-K spectra (C clips each flavour alone)."""
+    lo = max(e_min, *(10.0 ** sk[f]["lo"].min() for f in sk))
+    hi = min(e_max, *(10.0 ** sk[f]["hi"].max() for f in sk))
+    return lo, hi
+
+
+def ablation_summary(abl, sk, predicted):
+    """Exploratory arm (not pre-registered): same prompts, no integrate_spectrum."""
+    runs, k = [], 0
+    for req in abl["requests"]:
+        lo, hi = common_range(sk, req["e_min_gev"], req["e_max_gev"])
+        r_common, err_common = double_ratio(sk, predicted, lo, hi, req["weighting"], req["correlation"])
+        for r in req["runs"]:
+            k += bool(r.get("within_2pct"))
+            fj = r.get("final_json") or {}
+            runs.append({"template": req["id"], "R_C": req["R_C"], "R_err_C": req["R_err_C"],
+                         "R_C_common_range": float(r_common), "R_err_C_common_range": float(err_common),
+                         "common_range_gev": [round(lo, 4), round(hi, 4)],
+                         "R_A": r.get("R_A"), "R_err_A": fj.get("R_err"), "rel_diff": r.get("rel_diff"),
+                         "tools": sorted({c["name"] for c in r.get("tool_calls", [])}),
+                         "n_tool_calls": r.get("n_tool_calls"), "over_budget": r.get("over_budget"),
+                         "elapsed_s": r.get("elapsed_s")})
+    n = len(runs)
+    devs = [x["rel_diff"] for x in runs if x["rel_diff"] is not None]
+    return {"pre_registered": False, "tools_excluded": abl.get("tools_excluded"), "n": n,
+            "within_2pct": k, "wilson95": list(wilson(k, n)),
+            "max_rel_diff": max(devs) if devs else None,
+            "tokens": {key: sum(r.get("usage", {}).get(key, 0) for q in abl["requests"] for r in q["runs"])
+                       for key in ("input_tokens", "output_tokens")},
+            "runs": runs}
 
 
 def figure(summary, a, a0, path):
@@ -124,14 +160,14 @@ def figure(summary, a, a0, path):
 
     ids = [req["id"] for req in a["requests"]]
     x = {tid: i for i, tid in enumerate(ids)}
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2), gridspec_kw={"width_ratios": [2.6, 1]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4), gridspec_kw={"width_ratios": [2.6, 1]})
 
     # (a) deviation from layer C per request
     ax1.axhspan(-100 * TOLERANCE, 100 * TOLERANCE, color=COLORS["A"], alpha=0.12, lw=0)
     ax1.axhline(0, color=COLORS["text"], lw=1)
     for req in a["requests"]:
         devs = [100 * (r["R_A"] / req["R_C"] - 1) for r in req["runs"] if r.get("R_A") is not None]
-        offs = np.linspace(-0.18, 0.18, len(devs)) if len(devs) > 1 else np.zeros(len(devs))
+        offs = np.linspace(-0.3, -0.06, len(devs)) if len(devs) > 1 else np.zeros(len(devs))
         ax1.scatter(x[req["id"]] + offs, devs, s=36, color=COLORS["A"], edgecolor="white",
                     linewidth=1, zorder=3, label="A: agent with MCP tools" if req is a["requests"][0] else None)
         ax1.scatter(x[req["id"]], 100 * (1 / req["R_C"] - 1), marker="_", s=120, lw=2,
@@ -143,21 +179,33 @@ def figure(summary, a, a0, path):
         if tid not in x:  # partial layer A file (e.g. the pilot)
             continue
         devs = [100 * (r["R_A0"] / req["R_C"] - 1) for r in req["runs"] if r.get("R_A0") is not None]
-        ax1.scatter([x[tid] + 0.3] * len(devs), devs, s=36, marker="D", color=COLORS["A0"],
+        ax1.scatter([x[tid] + 0.38] * len(devs), devs, s=36, marker="D", color=COLORS["A0"],
                     edgecolor="white", linewidth=1, zorder=3,
                     label="A$_0$: same model, no tools" if first else None)
         first = False
+    abl = summary.get("ablation_no_integrate")
+    if abl:
+        by_t = {}
+        for r in abl["runs"]:
+            if r["R_A"] is not None and r["template"] in x:
+                by_t.setdefault(r["template"], []).append(100 * (r["R_A"] / r["R_C"] - 1))
+        for j, (tid, devs) in enumerate(by_t.items()):
+            offs = np.linspace(0.06, 0.26, len(devs)) if len(devs) > 1 else np.full(1, 0.16)
+            ax1.scatter(x[tid] + offs, devs, s=36, marker="s", color=COLORS["abl"], edgecolor="white",
+                        linewidth=1, zorder=3, label="A without integrate_spectrum" if j == 0 else None)
     ax1.set_xticks(range(len(ids)), ids, rotation=60, ha="right", fontsize=8)
     ax1.set_ylabel("(R − R$_C$) / R$_C$  [%]")
     ax1.set_title("(a) Each request vs the code-only result R$_C$ (band: ±2%)", fontsize=10, loc="left")
     ax1.set_ylim(-8, 108)
-    ax1.legend(fontsize=8, frameon=False, loc="upper center", ncol=3)
+    ax1.legend(fontsize=8, frameon=False, loc="upper center", ncol=2)
 
     # (b) success fraction with 95% Wilson intervals
     s = summary
     bars = [("R = 1", s["baseline_R_equals_1"]["within_2pct"], s["baseline_R_equals_1"]["n"], COLORS["R=1"]),
             ("A$_0$", s["baseline_A0"]["within_2pct"], s["baseline_A0"]["n"], COLORS["A0"]),
             ("A", s["within_2pct"], s["n_requests"], COLORS["A"])]
+    if abl:
+        bars.append(("A, no\nintegrate*", abl["within_2pct"], abl["n"], COLORS["abl"]))
     for i, (name, k, n, c) in enumerate(bars):
         p = k / n
         lo, hi = wilson(k, n)
@@ -170,10 +218,13 @@ def figure(summary, a, a0, path):
         ax2.text(i, 100 * hi + 3, f"{k}/{n}", ha="center", fontsize=9, color=COLORS["text"])
     ax2.axhline(100 * TARGET, color=COLORS["text"], lw=1, ls="--")
     ax2.text(-0.4, 100 * TARGET + 1.5, "target 80%", fontsize=8, ha="left", color="#666666")
-    ax2.set_xticks(range(3), [b[0] for b in bars])
+    ax2.set_xticks(range(len(bars)), [b[0] for b in bars], fontsize=9)
     ax2.set_ylim(0, 112)
     ax2.set_ylabel("requests within 2% of R$_C$  [%]")
     ax2.set_title("(b) Success rate, 95% Wilson interval", fontsize=10, loc="left")
+    if abl:
+        ax2.text(0.99, -0.2, "* exploratory, not pre-registered", transform=ax2.transAxes,
+                 ha="right", fontsize=7, color="#666666")
     for ax in (ax1, ax2):
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="y", color="#e5e5e5", lw=0.8)
@@ -197,6 +248,15 @@ def main():
           f"R = 1: {s['baseline_R_equals_1']['within_2pct']}/{s['baseline_R_equals_1']['n']} "
           f"(closest {100 * s['baseline_R_equals_1']['min_rel_diff']:.0f}% away)")
     print("Failure classes:", s["failure_classes"] or "none")
+    if "ablation_no_integrate" in s:
+        ab = s["ablation_no_integrate"]
+        print(f"Ablation (no integrate_spectrum, exploratory): {ab['within_2pct']}/{ab['n']} within 2% "
+              f"(Wilson {ab['wilson95'][0]:.2f}-{ab['wilson95'][1]:.2f}), max dev {100 * ab['max_rel_diff']:.2f}%")
+        for r in ab["runs"]:
+            err = f"{r['R_err_A']:.4f}" if r["R_err_A"] is not None else "-"
+            print(f"  {r['template']:17s} R_A = {r['R_A']}  R_C = {r['R_C']:.4f}  "
+                  f"R_C(common range) = {r['R_C_common_range']:.4f}  R_err_A = {err}  "
+                  f"R_err_C = {r['R_err_C']:.4f} / {r['R_err_C_common_range']:.4f}  calls = {r['n_tool_calls']}")
     for t in s["per_template"]:
         print(f"  {t['id']:18s} R_C = {t['R_C']:.4f}  within 2%: {t['within_2pct']}")
 

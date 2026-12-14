@@ -38,6 +38,15 @@ CONCURRENCY = 3
 OUT = PROJECT / "results" / "agent_runs.json"
 PROMPTS_OUT = PROJECT / "results" / "agent_prompts.json"
 
+# Exploratory ablation, decided AFTER the main 45/45 result (not pre-registered): the same
+# model and prompts without integrate_spectrum, so it must integrate the raw spectra itself.
+# The 5 templates are the ones that match the A0 requests. A legitimate alternative Honda
+# integration (true integral instead of the grid-point average) moves R by at most 1.1%.
+ABLATION_TEMPLATES = ["sub_sigma_none", "multi_sigma_none", "sub_flux_none",
+                      "multi_flux_none", "all_sigma_none"]
+ABLATION_OUT = PROJECT / "results" / "agent_ablation.json"
+ABLATION_MAX_TOKENS = 64000
+
 # id, e_min (GeV), e_max (GeV), weighting, error correlation. Frozen 2026-12-14.
 TEMPLATES = [
     ("sub_sigma_none", 0.1, 1.33, "sigma", "none"),
@@ -120,18 +129,19 @@ async def call_mcp(mcp_client, name, args):
         return f"{type(exc).__name__}: {exc}", True
 
 
-async def run_agent(client, prompt):
+async def run_agent(client, prompt, exclude=(), max_tokens=MAX_TOKENS):
     """One request: model <-> MCP tools until a final answer. Returns the run record."""
     from mcp import Client
     t0 = time.perf_counter()
     calls, thinking, usage = [], [], {"input_tokens": 0, "output_tokens": 0}
     over_budget, stop_reason, final_text = False, None, ""
     async with Client(server_params()) as mcp_client:
-        tools = to_anthropic_tools(await mcp_client.list_tools())
+        tools = [t for t in to_anthropic_tools(await mcp_client.list_tools())
+                 if t["name"] not in exclude]
         messages = [{"role": "user", "content": prompt}]
         for _turn in range(HARD_CAP):
             async with client.messages.stream(
-                model=MODEL, max_tokens=MAX_TOKENS,
+                model=MODEL, max_tokens=max_tokens,
                 thinking={"type": "adaptive", "display": "summarized"},
                 output_config={"effort": EFFORT},
                 tools=tools, messages=messages,
@@ -178,7 +188,7 @@ def score(run, ref):
     return run
 
 
-async def main_async(templates, runs, record):
+async def main_async(templates, runs, record, exclude=(), max_tokens=MAX_TOKENS):
     import anthropic
     client = anthropic.AsyncAnthropic()
     record["anthropic_sdk"] = anthropic.__version__
@@ -195,7 +205,7 @@ async def main_async(templates, runs, record):
         async with sem:
             entry = entries[tid]
             try:
-                run = await run_agent(client, entry["prompt"])
+                run = await run_agent(client, entry["prompt"], exclude, max_tokens)
             except Exception as exc:  # keep going; the failure itself is data
                 run = {"final_text": "", "error": f"{type(exc).__name__}: {exc}",
                        "tool_calls": [], "n_tool_calls": 0, "over_budget": False}
@@ -215,8 +225,12 @@ def main(argv=None):
     parser.add_argument("--only", nargs="*", help="template ids to run (default: all 15)")
     parser.add_argument("--out", help="output file (default results/agent_runs.json)")
     parser.add_argument("--dry-run", action="store_true", help="print prompts and R_C only")
+    parser.add_argument("--ablation", action="store_true",
+                        help="exploratory: no integrate_spectrum, the 5 A0-matched templates")
     args = parser.parse_args(argv)
 
+    if args.ablation and not args.only:
+        args.only = ABLATION_TEMPLATES
     templates = [t for t in TEMPLATES if not args.only or t[0] in args.only]
     if args.only and len(templates) != len(args.only):
         raise SystemExit(f"Unknown template id in {args.only}")
@@ -234,15 +248,20 @@ def main(argv=None):
         return
 
     global OUT
+    exclude = ("integrate_spectrum",) if args.ablation else ()
+    max_tokens = ABLATION_MAX_TOKENS if args.ablation else MAX_TOKENS
+    if args.ablation:
+        OUT = ABLATION_OUT
     if args.out:
         OUT = PROJECT / args.out
     _load_key()
     record = {"model": MODEL, "effort": EFFORT, "thinking": "adaptive, display=summarized",
-              "max_tokens": MAX_TOKENS, "tool_budget": TOOL_BUDGET, "hard_cap_turns": HARD_CAP,
+              "max_tokens": max_tokens, "tools_excluded": list(exclude),
+              "pre_registered": not args.ablation, "tool_budget": TOOL_BUDGET, "hard_cap_turns": HARD_CAP,
               "runs_per_request": args.runs, "fallback_model": None,
               "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "prompt_template": PROMPT, "requests": []}
-    asyncio.run(main_async(templates, args.runs, record))
+    asyncio.run(main_async(templates, args.runs, record, exclude, max_tokens))
     record["finished_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     OUT.write_text(json.dumps(record, indent=2, default=str) + "\n")
     n = sum(len(e["runs"]) for e in record["requests"])
