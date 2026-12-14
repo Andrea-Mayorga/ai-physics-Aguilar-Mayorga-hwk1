@@ -1,7 +1,7 @@
 # Reproducing the atmospheric-neutrino anomaly from public data, with and without AI
 
 PHYS 7440 (Generative AI in Physics Research), final project. Author: Andrea Aguilar-Mayorga.
-Status on 2026-11-25: **layer C complete and reproducible; data ingestion pipeline (HW9) done; A₀ baseline run (0/15 answers within 2 %); agent with tools (layer A) in progress.**
+Status on 2026-12-14: **layer C complete and reproducible; data ingestion pipeline (HW9) done; A₀ baseline run (0/15 answers within 2 %); MCP server `atmflux-mcp` implemented and tested; agent runs (layer A) in progress.**
 
 ## Research question
 
@@ -120,11 +120,28 @@ The lab notebook [`lab_notebook_aguilar_mayorga.ipynb`](lab_notebook_aguilar_may
 
 **Result (run of 2026-11-26 UTC, 15 calls, 8,619 input + 67,036 output tokens, about 1.4 USD):** 0 of 15 answers fall within 2 % of R_C. All 15 label their numbers as `estimated` (a self-report, not evidence of how the numbers were produced). 13 answers give R between 0.87 and 1.00; 8 of them state that the Super-K unfolded spectra are oscillation-corrected, and the other 5 take data ≈ HKKM. The 2 answers that state the spectra include oscillations give 0.69 (R_C = 0.595) and 0.72 (R_C = 0.701). The 8 statements are wrong for this paper: Richard et al. convert the unfolded event counts to flux with the oscillated HKKM11 flux at the SK site (their Eqs. 3.7–3.8), and the result agrees with the oscillated prediction, with the ν_μ deficit visible (Sec. III D, Fig. 7). Still, this is a pattern over 15 answers: the prompt does not say whether the spectra include oscillations, and this run cannot tell a wrong belief from a preference for R ≈ 1, nor computation from recall (near R_C, R_C and the published value are close). The stated uncertainties (R_err 0.06–0.15) cover the difference from R_C in only 1 of 15 answers. This run used `anthropic` SDK 1.6.0 (recorded in the JSON), not the pinned 1.8.0. Details and plot: section 4 of the lab notebook.
 
+## MCP server `atmflux-mcp` (the agent's tools)
+
+`src/atmflux/mcp_server.py` (`mcp` 2.2.0, stdio transport, read-only, no network) gives the agent the *ingredients* of R and nothing else. Each tool wraps the same function layer C uses, and the server checks the SHA-256 of every input before serving.
+
+| Tool | Arguments (* = required) | Returns | Anticipated error (`is_error`, message for the model) |
+|---|---|---|---|
+| `get_sk_spectrum` | `flavor*`: `numu` \| `nue` | Super-K bins as published: log10 E edges, E²Φ (ν + ν̄), error in % | Value outside the enum (rejected by the schema) |
+| `get_honda_flux` | `flavor*`: `numu` \| `numubar` \| `nue` \| `nuebar`; `cosz_min`, `cosz_max` (default −1, 1) | Φ(E) on Honda's 101 energies, averaged over the cos θ range, in (m² s sr GeV)⁻¹ | `cosz_min ≥ cosz_max` |
+| `integrate_spectrum` | `source*` (`sk` \| `honda`), `flavor*`, `e_min_gev*`, `e_max_gev*` (> 0), `weighting*` (`flux` \| `sigma`), no defaults | The integral in the Super-K bins, with units and the range actually used; for `sk` also the uncorrelated and fully correlated errors | `sk` with an antineutrino flavour; `e_min ≥ e_max`; a range with no bins |
+
+**No tool computes R, returns a published value or does arithmetic.** The agent must sum ν + ν̄ for Honda (one flavour per call), form both ratios and propagate the errors. `test_r_composed_from_tools_equals_layer_c` shows that doing this correctly gives R_C to 10⁻¹² for both samples, both weightings and both error bounds, so a correct agent *can* reach R_C. Anticipated errors are raised as the SDK's `ToolError`, so the model reads the reason; any other exception would reach it only as `Error executing tool <name>`.
+
+```bash
+make server-test                               # call every tool once (no LLM)
+PYTHONPATH=src python -m atmflux.mcp_server    # serve over stdio (the agent client launches this itself)
+```
+
 ## Repository layout
 
 ```
 atm_nu_double_ratio/
-├── Makefile                 make reproduce | test | pipeline | baseline | notebook | clean
+├── Makefile                 make reproduce | test | server-test | pipeline | baseline | notebook | clean
 ├── data/                    public inputs (= raw cache) + provenance.json (expected SHA-256); cache/ (SQLite, git-ignored)
 ├── results/                 outputs of make reproduce (+ numu_ratio.png from feasibility.py, a0_baseline.json)
 ├── provenance_aguilar_mayorga.json   provenance record of the last pipeline run
@@ -138,19 +155,21 @@ atm_nu_double_ratio/
 │   ├── reproduce.py         one-command pipeline (layer C)
 │   ├── data_pipeline_aguilar_mayorga.py  ingestion: fetch, verify, cache, normalize, SQLite, provenance
 │   ├── baseline_a0.py       A0 baseline (model without tools)
+│   ├── mcp_server.py        MCP server atmflux-mcp: the agent's three tools
 │   ├── proposal_figure.py   figure C vs P
 │   └── feasibility.py       original feasibility check (chi², oscillation)
-├── tests/                   pytest: physics limits, R definition, reproducibility, pipeline, A0 parsing
+├── tests/                   pytest: physics limits, R definition, reproducibility, pipeline, A0 parsing, MCP server
 └── claim_trace.md           every quantitative claim → output file and key
 ```
 
 ## Tests
 
-`make test` runs 28 tests, none of which uses the network or the API:
+`make test` runs 46 tests, none of which uses the network or the API:
 - **Physics and R (9):** input table sizes, path-length limits, no oscillation at L = 0, ν_e agreement within 15 %, oscillation improves the ν_μ fit, R = 1 when data equal prediction, sub-GeV deficit, weighting change smaller than the error, full correlation never gives a smaller error.
 - **Reproduction (5):** documented values, C-vs-P precondition, deterministic output, rejection of a corrupted input, complete run log.
 - **Data pipeline (11):** the failure modes in the table above, no request when the cache is valid, cache equal to layer C's readers, complete provenance.
 - **A₀ script (3):** final-JSON parsing and no published value in any prompt.
+- **MCP server (18):** exactly three tools and none mentions R or a published value; the Super-K spectrum and the Honda flux equal what layer C reads; R composed from the tool outputs equals R_C (8 cases); the clipped range is reported; schema rejections (value outside an enum, missing `weighting`); three cross-field errors return a readable message; a round trip through a real stdio server.
 
 ## Randomness and secrets
 
@@ -160,8 +179,7 @@ atm_nu_double_ratio/
 
 ## What is not done yet
 
-- MCP server `atmflux-mcp` with three tools (`get_sk_spectrum`, `get_honda_flux`, `integrate_spectrum`): designed, not implemented.
-- The 45 templated requests, agent runs and failure taxonomy.
+- The agent client (launches `atmflux-mcp` over stdio and logs every tool call), the 45 templated requests, the agent runs and the failure taxonomy.
 
 
 ## AI use statement

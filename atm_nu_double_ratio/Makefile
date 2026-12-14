@@ -1,13 +1,16 @@
 # Run from this folder. PYTHON can be overridden: make reproduce PYTHON=/path/to/python
 PYTHON ?= python
 
-.PHONY: reproduce test pipeline pipeline-refresh baseline notebook clean
+.PHONY: reproduce test server-test pipeline pipeline-refresh baseline notebook clean
 
 reproduce:  ## Verify inputs, compute R (layer C), compare with P, write results/
 	PYTHONPATH=src $(PYTHON) -m atmflux.reproduce
 
 test:  ## Physics and reproducibility tests
 	$(PYTHON) -m pytest -q
+
+server-test:  ## MCP server atmflux-mcp: call every tool once, no LLM, no network
+	PYTHONPATH=src $(PYTHON) -m atmflux.mcp_server --test
 
 pipeline:  ## Data ingestion: verify raw cache (download only if needed), SQLite cache, provenance
 	PYTHONPATH=src $(PYTHON) -m atmflux.data_pipeline_aguilar_mayorga
