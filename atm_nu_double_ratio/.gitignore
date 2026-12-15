@@ -6,3 +6,6 @@ __pycache__/
 data/cache/
 *.part
 .ipynb_checkpoints/
+
+# Presentation material and its LaTeX build files (kept local, not part of the reproducible analysis)
+presentation/

@@ -1,0 +1,127 @@
+{
+  "frozen_utc": "2026-12-14",
+  "model": "claude-opus-5-5",
+  "tool_budget": 6,
+  "templates": [
+    {
+      "id": "sub_sigma_none",
+      "e_min_gev": 0.1,
+      "e_max_gev": 1.33,
+      "weighting": "sigma",
+      "correlation": "none",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 0.1 to 1.33 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, weighting each neutrino by its energy (a cross section proportional to E, as a proxy for an event count), i.e. the integrals are of Phi(E) * E dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as uncorrelated between energy bins (combine them in quadrature within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "sub_sigma_full",
+      "e_min_gev": 0.1,
+      "e_max_gev": 1.33,
+      "weighting": "sigma",
+      "correlation": "full",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 0.1 to 1.33 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, weighting each neutrino by its energy (a cross section proportional to E, as a proxy for an event count), i.e. the integrals are of Phi(E) * E dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as fully correlated between energy bins within each flavour (add them linearly within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "sub_flux_none",
+      "e_min_gev": 0.1,
+      "e_max_gev": 1.33,
+      "weighting": "flux",
+      "correlation": "none",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 0.1 to 1.33 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, without any weighting (counting neutrinos), i.e. the integrals are of Phi(E) dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as uncorrelated between energy bins (combine them in quadrature within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "sub_flux_full",
+      "e_min_gev": 0.1,
+      "e_max_gev": 1.33,
+      "weighting": "flux",
+      "correlation": "full",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 0.1 to 1.33 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, without any weighting (counting neutrinos), i.e. the integrals are of Phi(E) dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as fully correlated between energy bins within each flavour (add them linearly within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "multi_sigma_none",
+      "e_min_gev": 1.33,
+      "e_max_gev": 30.0,
+      "weighting": "sigma",
+      "correlation": "none",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 1.33 to 30.0 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, weighting each neutrino by its energy (a cross section proportional to E, as a proxy for an event count), i.e. the integrals are of Phi(E) * E dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as uncorrelated between energy bins (combine them in quadrature within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "multi_sigma_full",
+      "e_min_gev": 1.33,
+      "e_max_gev": 30.0,
+      "weighting": "sigma",
+      "correlation": "full",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 1.33 to 30.0 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, weighting each neutrino by its energy (a cross section proportional to E, as a proxy for an event count), i.e. the integrals are of Phi(E) * E dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as fully correlated between energy bins within each flavour (add them linearly within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "multi_flux_none",
+      "e_min_gev": 1.33,
+      "e_max_gev": 30.0,
+      "weighting": "flux",
+      "correlation": "none",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 1.33 to 30.0 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, without any weighting (counting neutrinos), i.e. the integrals are of Phi(E) dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as uncorrelated between energy bins (combine them in quadrature within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "multi_flux_full",
+      "e_min_gev": 1.33,
+      "e_max_gev": 30.0,
+      "weighting": "flux",
+      "correlation": "full",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 1.33 to 30.0 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, without any weighting (counting neutrinos), i.e. the integrals are of Phi(E) dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as fully correlated between energy bins within each flavour (add them linearly within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "all_sigma_none",
+      "e_min_gev": 0.1,
+      "e_max_gev": 30.0,
+      "weighting": "sigma",
+      "correlation": "none",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 0.1 to 30.0 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, weighting each neutrino by its energy (a cross section proportional to E, as a proxy for an event count), i.e. the integrals are of Phi(E) * E dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as uncorrelated between energy bins (combine them in quadrature within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "all_flux_full",
+      "e_min_gev": 0.1,
+      "e_max_gev": 30.0,
+      "weighting": "flux",
+      "correlation": "full",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 0.1 to 30.0 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, without any weighting (counting neutrinos), i.e. the integrals are of Phi(E) dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as fully correlated between energy bins within each flavour (add them linearly within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "mid_sigma_none",
+      "e_min_gev": 0.5,
+      "e_max_gev": 5.0,
+      "weighting": "sigma",
+      "correlation": "none",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 0.5 to 5.0 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, weighting each neutrino by its energy (a cross section proportional to E, as a proxy for an event count), i.e. the integrals are of Phi(E) * E dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as uncorrelated between energy bins (combine them in quadrature within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "high_sigma_none",
+      "e_min_gev": 3.0,
+      "e_max_gev": 30.0,
+      "weighting": "sigma",
+      "correlation": "none",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 3.0 to 30.0 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, weighting each neutrino by its energy (a cross section proportional to E, as a proxy for an event count), i.e. the integrals are of Phi(E) * E dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as uncorrelated between energy bins (combine them in quadrature within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "low_flux_none",
+      "e_min_gev": 0.2,
+      "e_max_gev": 0.7,
+      "weighting": "flux",
+      "correlation": "none",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 0.2 to 0.7 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, without any weighting (counting neutrinos), i.e. the integrals are of Phi(E) dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as uncorrelated between energy bins (combine them in quadrature within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "one_ten_flux_full",
+      "e_min_gev": 1.0,
+      "e_max_gev": 10.0,
+      "weighting": "flux",
+      "correlation": "full",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 1.0 to 10.0 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, without any weighting (counting neutrinos), i.e. the integrals are of Phi(E) dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as fully correlated between energy bins within each flavour (add them linearly within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    },
+    {
+      "id": "wide_sigma_full",
+      "e_min_gev": 0.1,
+      "e_max_gev": 100.0,
+      "weighting": "sigma",
+      "correlation": "full",
+      "prompt": "You have tools that give public atmospheric-neutrino data and integrals of it. You have no calculator: do the arithmetic yourself.\n\nInputs:\n- Measured: the Super-Kamiokande unfolded energy spectra (Richard et al., Phys. Rev. D 94, 052001 (2016)), which combine nu and anti-nu of each flavour.\n- Predicted: the HKKM2014 flux at Kamioka, solar minimum (Honda et al., Phys. Rev. D 92, 023004 (2015)), averaged over all directions, without oscillations.\n\nTask: compute the double ratio R = (mu/e)_data / (mu/e)_prediction for neutrino energies 0.1 to 100.0 GeV, where mu and e are the integrals over that range of the nu + anti-nu flux of each flavour, weighting each neutrino by its energy (a cross section proportional to E, as a proxy for an event count), i.e. the integrals are of Phi(E) * E dE. For the uncertainty of R, use only the Super-K errors (take the prediction as exact), treat the Super-K errors as fully correlated between energy bins within each flavour (add them linearly within each flavour), and treat the two flavours as independent.\n\nYou may make at most 6 tool calls. End your answer with one JSON object in a ```json block with exactly these keys:\n\"R\" (number), \"R_err\" (number), \"expression\" (string), \"intermediates\" (object with at least \"numu_data\", \"numu_data_err\", \"nue_data\", \"nue_data_err\", \"numu_pred\", \"nue_pred\"), \"assumptions\" (list of strings)."
+    }
+  ]
+}
