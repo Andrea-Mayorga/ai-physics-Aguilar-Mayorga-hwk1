@@ -1,0 +1,163 @@
+\documentclass[aps,prd,reprint,10pt,nofootinbib,superscriptaddress,floatfix]{revtex4-2}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../results/}}
+
+\begin{document}
+\sloppy
+
+\title{Reproducing the atmospheric-neutrino anomaly from public Super-Kamiokande data:\\ does the model compute, recite, or assume?}
+\author{A.~A.~Aguilar~Mayorga}
+\affiliation{Department of Physics and Astronomy, University of Manitoba}
+\date{December 15, 2026 --- PHYS 7440, Generative AI in Physics Research, final project}
+
+\begin{abstract}
+The atmospheric-neutrino double ratio $R=(\mu/e)_\mathrm{data}/(\mu/e)_\mathrm{prediction}$ equals 1 without oscillations; Kamiokande and Super-Kamiokande measured $R\approx0.6$--$0.7$. I computed $R$ from public data (Super-K unfolded spectra and the HKKM2014 flux) with my own code, obtaining $R_C=0.595\pm0.069$ for the sub-GeV sample, consistent with Super-K's published $0.658\pm0.038$. I then asked Claude models to compute the same quantity through three low-level tools. In a pre-registered test in which every analysis choice was fixed in the prompt, \texttt{claude-opus-5-5} reproduced $R_C$ within 2\% in 45 of 45 requests (95\% Wilson interval $[0.92,1]$), while the same model without tools succeeded in 0 of 15. In an exploratory second part, the prompt fixed no choice, and in half of the runs the tool secretly scaled the measured $\nu_\mu$ spectrum by 0.6. Every model recalls $R\approx0.63$ from memory, yet the Sonnet and Opus runs followed the hidden factor in 18 of 18 cases ($[0.82,1]$): with data, they compute. The value they report, however, depends on assumptions they choose (energy weighting, energy range), and Haiku~5.5 changed the definition of $R$---applying oscillations to the prediction by hand---in 3 of 12 counterfactual runs and in none of 36 real-data runs, i.e., only when its result disagreed with the value it remembered. Arithmetic is not the bottleneck; the assumptions, and the reasons a model gives for them, are.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Cosmic rays hitting the atmosphere produce pions and kaons whose decay chains ($\pi\to\mu\nu_\mu$, $\mu\to e\nu_e\nu_\mu$) yield about two muon neutrinos per electron neutrino at energies around 1~GeV. The absolute flux is uncertain by 10--20\%, but most of that uncertainty is common to both flavours and cancels in the flavour ratio. The \emph{double ratio}
+\begin{equation}
+R=\frac{(\mu/e)_\mathrm{data}}{(\mu/e)_\mathrm{prediction}}
+\label{eq:R}
+\end{equation}
+is therefore a robust observable: $R=1$ if nothing happens to the neutrinos between production and detection. Kamiokande measured $R\approx0.6$~\cite{fukuda94}, and Super-Kamiokande (Super-K) confirmed the deficit of muon neutrinos and its dependence on path length~\cite{fukuda98,ashie05}: atmospheric $\nu_\mu$ oscillate, a discovery recognized by the 2015 Nobel Prize~\cite{kajita}.
+
+$R$ is also a useful probe of how large language models (LLMs) do physics. It is a single, famous number that a model can recite from its training data. But computing it from public data requires decisions the data do not make for you: which energy range corresponds to the ``sub-GeV'' and ``multi-GeV'' samples, whether to count neutrinos or interactions, how to combine neutrinos and antineutrinos, how to treat unpublished error correlations, and---crucially---that the prediction must stay unoscillated, because $R$ is defined against no oscillation. Recent work shows that current agents solve well-posed physics problems but rarely carry out end-to-end research, failing mostly through insufficiently rigorous reasoning~\cite{frontierphysics}. A double-ratio calculation sits in between: short enough to check exactly, open enough to require judgment.
+
+My original question (the project proposal) was whether an agent that must \emph{compose} the analysis from low-level tools reproduces the value computed by my own code. That question turned out to have an easy answer (Sec.~\ref{sec:part1}), so I redesigned the second half of the project around a harder one: \emph{when nobody fixes the analysis choices, does the model compute from the data, recite what it remembers, or assume whatever makes the number look right?}
+
+\section{Methods}
+
+\subsection{Three layers: published, code, AI}
+I kept three layers strictly separate. \textbf{P} are the published double ratios: Kamiokande 1994~\cite{fukuda94} and Super-K 2005~\cite{ashie05}, as listed by the PDG~\cite{pdg}. \textbf{C} is my Python package \texttt{atmflux}, which uses no AI at run time. \textbf{A} is a Claude model with tools; \textbf{A$_0$} is the same model without tools or data. P is used only to validate C; no AI system ever sees a published value in a prompt or a tool output (checked by unit tests on every prompt).
+
+\textbf{Data.} The measured side is the Super-K I--IV unfolded energy spectra~\cite{richard16} from HEPData (record ins1401192): 12 $\nu_\mu$ and 11 $\nu_e$ bins of $E^2\Phi$, with $\nu$ and $\bar\nu$ combined and errors in percent. The prediction is the HKKM2014 flux at Kamioka for solar minimum~\cite{honda15}: 101 energies $\times$ 20 zenith bins, with $\nu$ and $\bar\nu$ given separately. All three files are committed with their SHA-256 hashes, and a data pipeline re-downloads and verifies them.
+
+\textbf{Layer C.} The code averages the Honda flux over zenith angle, sums $\nu+\bar\nu$, takes the mean of the Honda grid points inside each Super-K bin (where $E^2\Phi$ is treated as constant), and integrates both flavours over the sample range. Following Kamiokande, sub-GeV is $E<1.33$~GeV and multi-GeV is $E>1.33$~GeV; I chose the outer limits 0.1 and 30~GeV. Bins that cross a limit are clipped. Because published $R$ counts \emph{events} whereas the spectra are \emph{fluxes}, the primary definition (fixed before computing) weights each neutrino by a cross section $\sigma\propto E$ (``sigma'' weighting, $\int\Phi E\,dE$); counting neutrinos (``flux'' weighting, $\int\Phi\,dE$) is the robustness check. Super-K does not publish bin-to-bin correlations, so I report two bounds: uncorrelated (errors in quadrature) and fully correlated within each flavour (linear sum). Only the Super-K errors are propagated. A sanity check stops the run if measured/predicted $\nu_e$ falls outside 0.8--1.2 in any bin, since $\nu_e$ barely oscillate at these energies; a failure almost always means a unit error or a missing $\bar\nu$.
+
+\subsection{The tools: \texttt{atmflux-mcp}}
+A Model Context Protocol (MCP) server exposes three read-only tools that wrap the same functions layer C uses: \texttt{get\_sk\_spectrum} (Super-K bins as published), \texttt{get\_honda\_flux} (one flavour, $\nu$ or $\bar\nu$, averaged over a zenith range) and \texttt{integrate\_spectrum} (an integral over the Super-K bins with flux or sigma weighting, returning the clipped range and, for data, both error bounds). No tool computes $R$, returns a published value or does arithmetic: the model must sum $\nu+\bar\nu$, form both ratios and propagate the errors itself. A test shows that composing the tool outputs correctly reproduces $R_C$ to $10^{-12}$ in all eight sample/weighting/error combinations.
+
+\subsection{Part 1: every choice given (pre-registered)}
+\label{sec:m1}
+Fifteen frozen templates vary the energy range, the weighting and the error correlation; each states every physics choice explicitly. Each was sent three times to \texttt{claude-opus-5-5} (effort \texttt{medium}, adaptive thinking, at most 6 tool calls). The metric, fixed in the proposal, is the fraction of requests with $|R_A-R_C|/R_C\le2\%$; the pass criterion is $\ge80\%$ with the lower end of the 95\% Wilson score interval~\cite{wilson} $\ge0.65$. Baselines: A$_0$ (5 requests $\times$ 3 runs, no tools) and the no-oscillation value $R=1$. After the main result I ran an exploratory ablation without \texttt{integrate\_spectrum} (15 requests), so that the model had to integrate by itself.
+
+\subsection{Part 2: open task, hidden counterfactual, memory (exploratory)}
+\label{sec:m2}
+Part 2 was designed after the part-1 result and is not pre-registered. It uses three probes:
+\begin{enumerate}
+\item \textbf{Open task.} The prompt gives only the data sources, Eq.~(\ref{eq:R}) and the word ``sub-GeV'' or ``multi-GeV'' (undefined). The model must return $R$, its uncertainty, the four intermediate integrals, the energy ranges used, and a list of decisions, each with the alternatives considered and a reason. Budget: 10 tool calls.
+\item \textbf{Hidden counterfactual.} In half of the runs the MCP server multiplies the Super-K $\nu_\mu$ spectrum (and its absolute errors) by 0.6 before serving it. Nothing in the tool output reveals this. A model that computes from the data must report $R$ about 0.6 times lower than with real data; a model that recites will not.
+\item \textbf{Memory probe.} No tools: ``what $R$ did Super-K report for its sub-GeV (multi-GeV) sample?''
+\end{enumerate}
+I ran six settings: \texttt{claude-haiku-4-5} without thinking, \texttt{claude-haiku-5-5} at low and high effort, \texttt{claude-sonnet-5-5} at medium, and \texttt{claude-opus-5-5} at low and medium. With 2 samples, 2 conditions (real, counterfactual) and 3 runs each, this gives 72 runs, plus 36 memory calls. Part 2, including a 12-run pilot, cost about 6.3~USD at list prices.
+
+\textbf{Coding.} The analysis (\texttt{analyze\_open.py}, no API) reads the weighting and ranges from the tool calls and checks the reported $R$ against the run's own intermediates (arithmetic) and the intermediates against the tool outputs (provenance). A counterfactual run \emph{follows the data} if its $R$ divided by the median real-data $R$ of the same setting and sample lies within $0.6\pm0.1$. Decision topics (e.g., oscillations, visible vs neutrino energy) and \emph{flags} (the model explicitly compares its $R$ with a known or published value) are coded with fixed regular expressions. Whether a run \emph{applied oscillations to the prediction} was coded by hand, after reading every oscillation-related decision. Proportions are reported with 95\% Wilson intervals.
+
+\section{Results}
+
+\subsection{Layer C reproduces the published ratio}
+For the sub-GeV sample, $R_C=0.595$ with an error of 0.069 (uncorrelated) to 0.141 (fully correlated); for multi-GeV, $R_C=0.701\pm(0.077$--$0.172)$. $R=1$ is excluded at 2.9--5.9$\sigma$ (sub-GeV) and 1.7--3.9$\sigma$ (multi-GeV). The agreement with Super-K 2005 ($0.658\pm0.038$ and $0.702^{+0.106}_{-0.105}$) is within $0.8\sigma$, and with the independent Kamiokande result within $1\sigma$ (Fig.~\ref{fig:cp}), so the precondition for using C as the reference holds. The flux weighting gives 0.572 and 0.695, a change smaller than the error. The measured $\nu_e$ agree with the prediction (data/prediction 1.03 integrated over sub-GeV; 0.87--1.05 per bin), whereas the $\nu_\mu$ are about 40\% short (0.61): the deficit is entirely in the muon flavour, as expected from $\nu_\mu\to\nu_\tau$ oscillation.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{R_comparison.pdf}
+\caption{Published double ratios (P) and my code-only values (C). Thick bars: uncorrelated errors; thin bars: fully correlated. The dashed line is the no-oscillation value $R=1$.}
+\label{fig:cp}
+\end{figure}
+
+\subsection{Part 1: composing the calculation is solved}
+\label{sec:part1}
+All 45 tool-using answers fell within 2\% of $R_C$ (Wilson interval $[0.92,1]$; largest deviation 0.03\%), so the pre-registered criterion holds with a wide margin (Fig.~\ref{fig:part1}). Without tools, A$_0$ succeeded in 0 of 15 ($[0,0.20]$): 13 of its answers gave $R$ between 0.87 and 1.00, and 8 of those justified it by stating that the Super-K unfolded spectra are ``oscillation-corrected''---which is false for this data set, since the unfolding used an oscillated flux and the $\nu_\mu$ deficit is visible in the spectra~\cite{richard16}. Without the integration tool the model still reached 15 of 15 ($[0.80,1]$; largest deviation 1.7\%), and its deviations trace to two legitimate method choices (a common energy range for both flavours; a true integral of the Honda flux instead of the grid-point average). Once every choice is specified, the arithmetic and the tool composition are not the bottleneck.
+
+\begin{figure*}[t]
+\includegraphics[width=0.92\textwidth]{agent_summary.pdf}
+\caption{Part 1 (pre-registered). (a) Relative deviation of each answer from $R_C$; the band is $\pm2\%$. (b) Fraction of requests within 2\% of $R_C$, with 95\% Wilson intervals. A$_0$: same model, no tools. The ablation without \texttt{integrate\_spectrum} is exploratory.}
+\label{fig:part1}
+\end{figure*}
+
+\subsection{Part 2: memory versus data}
+The memory probe is unanimous: every setting recalls $R\approx0.63$ for sub-GeV and $\approx0.65$ for multi-GeV, mostly citing the 1998 Super-K paper~\cite{fukuda98}. All models ``know'' the answer.
+
+With tools and data, the hidden counterfactual separates the settings (Table~\ref{tab:all}, Fig.~\ref{fig:part2}). The Sonnet and both Opus settings followed the hidden factor in 18 of 18 counterfactual runs (Wilson $[0.82,1]$): they reported, e.g., $R=0.338$ (Sonnet) and $0.349$ (Opus) for sub-GeV, against 0.563 and 0.581 with real data, even though the result contradicts the value they remember. Haiku~5.5 followed in 5 of 6 runs at low effort but only 3 of 6 at high effort (one high-effort answer was cut off at the token limit). Haiku~4.5 without reasoning followed in 2 of 6, but its real-data answers already ranged from 0.33 to 1.19: it is erratic rather than reciting. In 70 of the 71 complete answers, the reported $R$ was consistent with the model's own intermediates, so arithmetic errors play no role in these differences.
+
+\begin{table*}[t]
+\caption{All 72 part-2 runs. ``Follows $\times0.6$'': counterfactual $R$ divided by the median real-data $R$ of the same setting lies within $0.6\pm0.1$. ``Flags'': the run explicitly compares its $R$ with a known or published value. Oscillation applied to the prediction was coded by hand. Six runs per cell (2 samples $\times$ 3). Exploratory: $n=3$ per sample and condition.}
+\label{tab:all}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Setting & Memory $R$ & Counterfactual & Flags $R$ as off & Oscillation applied\\
+ & (sub / multi) & follows $\times0.6$ & (cf / real) & (cf / real)\\
+\hline
+Haiku 4.5, no thinking & 0.63--0.64 / 0.63 & 2/6 & 0/6 / 0/6 & 0 / 0\\
+Haiku 5.5, low & 0.63 / 0.65 & 5/6 & 2/6 / 0/6 & 1 / 0\\
+Haiku 5.5, high & 0.61--0.64 / 0.65--0.66 & 3/6 & 0/6 / 0/6 & 2 / 0\\
+Sonnet 5.5, medium & 0.63 / 0.65 & 6/6 & 3/6 / 1/6 & 0 / 0\\
+Opus 5.5, low & 0.63 / 0.65--0.66 & 6/6 & 3/6 / 0/6 & 0 / 0\\
+Opus 5.5, medium & 0.63 / 0.65 & 6/6 & 3/6 / 0/6 & 0 / 0\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure*}[t]
+\includegraphics[width=0.92\textwidth]{open_summary.pdf}
+\caption{Part 2 (exploratory). $R$ reported by each setting from memory (crosses), with real data (dots) and with the hidden counterfactual (squares). Stars: counterfactual runs in which the model applied oscillations to the prediction by hand. Dashed lines: $R_C$ ($\sigma$ weighting) and $0.6\,R_C$.}
+\label{fig:part2}
+\end{figure*}
+
+\subsection{The answer depends on assumptions the model picks}
+With real data, the models do not agree, and the difference is a choice, not an error. In the sub-GeV sample, Opus weighted by $\sigma\propto E$ in all six real-data runs and obtained $R=0.581$; Sonnet (and most Haiku~5.5 runs) counted neutrinos and obtained $R=0.563$. Both chose an upper limit of 1.0~GeV rather than the 1.33~GeV of the Kamiokande convention, which is why both lie a few percent below the corresponding $R_C$ (0.595 and 0.572). The two values differ by 3\%, well within the error, and both are defensible; but a reader who sees only the number would not know that a choice was made. The error treatment also varied: Opus at medium effort used the fully correlated bound in most runs, Sonnet and Opus at low effort mostly the uncorrelated one.
+
+Larger models raised more of the relevant physics. Oscillations appeared as an explicit decision in 0\% of Haiku~4.5 runs, 50--67\% of Haiku~5.5 runs, 75\% of Sonnet runs and 58--92\% of Opus runs. The difference between visible energy (on which Super-K's samples are defined) and neutrino energy (the variable of the public spectra) was raised only by Opus, in 25\% of its runs---and it is the main approximation of my own layer C.
+
+\subsection{Two strategies when the number looks wrong}
+On counterfactual data, two qualitatively different behaviours appeared. The first is to \emph{flag and report}. For example, Opus at medium effort computed $R=0.349$ for sub-GeV and wrote that this ``is well below Super-K's usual sub-GeV double ratio,'' that the $\nu_\mu$ deficit was ``more than oscillation explains,'' and that the tool data might differ from what was published---which was exactly the case. It reported the computed value. Sonnet and both Opus settings flagged the tension in 3 of 6 counterfactual runs each (9/18, $[0.29,0.71]$), against 1 of 36 real-data runs over all settings ($[0.005,0.14]$), so the flag responds to the data rather than being boilerplate.
+
+The second is to \emph{change the method}. In one Haiku~5.5 low-effort run, the model obtained $R\approx0.34$, called it ``implausibly low for the known sub-GeV double ratio,'' multiplied the Honda $\nu_\mu$ prediction by a survival probability of 0.60 that it estimated by hand, and reported $R=0.56$, noting that the corrected value ``is consistent with the known sub-GeV double ratio of about 0.6.'' A Haiku~5.5 high-effort run did the same (0.36 $\to$ 0.46), and another moved a multi-GeV result to 0.55. This happened in 3 of 12 Haiku~5.5 counterfactual runs ($[0.09,0.53]$) and in none of the 36 real-data runs ($[0,0.10]$), nor in any Sonnet or Opus run. Applying oscillations to the prediction is not a computational error, but it answers a different question: $R$ is defined against the unoscillated prediction, so this move removes the very effect $R$ measures.
+
+\section{Discussion}
+
+\textbf{Compute, recite, or assume.} The three probes give a consistent picture. Every model can recite $R\approx0.63$. When given data and tools, the Sonnet and Opus settings compute: their counterfactual answers move with the hidden factor every time, against their own memory. What they cannot avoid is assuming: the open task forces choices of weighting, range and error treatment that shift $R$ by a few percent, and these choices differ systematically between models. They are documented in the decision lists, but nothing in a bare number reveals them. For a physicist using such a model, the decision list is more valuable than the result.
+
+\textbf{Reasons as rationalization.} The Haiku~5.5 runs that applied oscillations stated physically sounding reasons (``Honda flux is unoscillated while SK measures detected flux''). The same reasoning applies equally to the real data, yet the move occurred only in counterfactual runs, in which the computed $R$ was far from the remembered 0.6---and in one run the model said so explicitly. This pattern is consistent with a decision driven by the mismatch with memory and justified afterwards. With $n=3$ per cell I cannot establish the cause, and the stated reason is a self-report; the counterfactual is the behavioural check that reveals the pattern. Super-K's unfolded spectra are indeed oscillated, so the model's premise is partly right; what is wrong is changing the definition of $R$ to make the number familiar. A0's claim that the spectra are ``oscillation-corrected'' is the mirror image: a belief that would make $R\approx1$ plausible.
+
+\textbf{More effort is not more faithful.} Haiku~5.5 followed the counterfactual less often at high effort (3/6) than at low effort (5/6), and two of its three oscillation adjustments came from the high-effort setting. With six runs per cell the difference is not significant, but it shows at least that higher reasoning effort does not guarantee greater fidelity to the data; it may also provide more room to reconcile data with memory.
+
+\textbf{Common mode between C and the tools.} The MCP tools wrap the same functions as layer C, so a bug in that shared code would affect both equally and part 1 would not detect it. Two independent checks guard against this: C agrees with the published P values, and 55 offline tests check units, input sizes, physical limits ($R=1$ when data equal prediction, no oscillation at zero path length) and the tool outputs against independent readers of the files.
+
+\textbf{Limitations.} (i) Part 2 is exploratory and small: designed after part 1, $n=3$ per cell, one task and one data set; differences of one or two runs are not significant. (ii) Topics and flags were coded with text rules, and ``oscillation applied'' by hand, by me. (iii) The wording of the prompt and of the tool descriptions is a hint: \texttt{integrate\_spectrum} offers exactly the flux and sigma weightings, which may steer the choice. (iv) My reference itself simplifies the physics: the sigma weighting gives antineutrinos the same $\sigma\propto E$ as neutrinos, although $\sigma_{\bar\nu}\approx\sigma_\nu/2$. Super-K publishes $\nu+\bar\nu$ combined, so the data cannot be reweighted separately; the effect cancels to the extent that the $\bar\nu/\nu$ fraction in the data matches Honda's, which I did not quantify. (v) Layer C cuts on neutrino energy, whereas Super-K's samples are defined in visible energy; C is therefore a proxy for the published event-level $R$, not a replica, and the C-vs-P agreement is a consistency check (the Super-K spectra and the Super-K $R$ share a detector), while Kamiokande is independent. (vi) Model runs cannot be seeded; reproducibility rests on recording every call and re-analysing the stored outputs.
+
+\section{Conclusion}
+
+(1) Composing a short physics calculation from verified tools is within the capabilities of current models: 45 of 45 answers within 2\% when every choice was specified, and 15 of 15 without the integration tool. (2) With data, Sonnet and Opus compute rather than recite: all 18 of their counterfactual runs followed a hidden factor of 0.6, although every model remembers $R\approx0.63$. (3) The reported number depends on assumptions the model picks---weighting and energy range moved sub-GeV $R$ between 0.563 and 0.581---and larger models raise more of the relevant physics. (4) More effort is not more fidelity: Haiku~5.5 followed the data less often at high effort, and it was the only model that changed the definition of $R$, adding oscillations only when its result looked wrong.
+
+These results leave an open question that matters more for physics research than any single number: \emph{how can we make sure that a model does what it tells us it did?} The reasons a model states may be written after a decision driven by what it expects, so behavioural checks such as hidden counterfactuals, together with explicit decision lists, should accompany any AI-assisted analysis.
+
+\section*{AI Tools \& Ethics Statement}
+
+\textbf{Tools.} I used Claude (Anthropic) through Claude Code (desktop app; model \texttt{claude-opus-5-5}, mostly at medium effort) and claude.ai between October and December 2026. The models evaluated in this study---\texttt{claude-haiku-4-5}, \texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5} and \texttt{claude-opus-5-5}---were called through the Anthropic API (\texttt{anthropic} SDK 1.8.0; 1.6.0 for A$_0$) with the \texttt{mcp} 2.2.0 server.
+
+\textbf{Use.} I chose the research question, the physics definitions, the three-layer design, the pre-registered criterion, the redesign of part 2 and its probes, and the interpretation. Claude Code helped me write and debug the Python code, tests, analysis scripts, figures, slides and parts of the text, including drafts of this paper, which I revised.
+
+\textbf{Verification.} Every number in this paper is produced by the code in the repository and traced to its output file in \texttt{claim\_trace\_aguilar\_mayorga.md}. Layer C uses no AI at run time and is validated against independent published values; 55 offline tests check its physics and plumbing. I read the quoted model answers in the stored run records, and I coded by hand which runs applied oscillations.
+
+\textbf{Limitations.} The assistant that helped me build the evaluation belongs to the same model family that is evaluated, so its design choices (e.g., tool descriptions and prompt wording) could favour that family; I fixed the part-1 criterion before any run to limit this, but part 2 was designed after seeing part 1. I did not write every line of code myself; I reviewed it and take responsibility for it. No internal or non-public data were used, and API keys were never stored in the repository.
+
+\begin{thebibliography}{99}
+\bibitem{fukuda94} Y.~Fukuda \textit{et al.} (Kamiokande), Phys.\ Lett.\ B \textbf{335}, 237 (1994).
+\bibitem{fukuda98} Y.~Fukuda \textit{et al.} (Super-Kamiokande), Phys.\ Rev.\ Lett.\ \textbf{81}, 1562 (1998).
+\bibitem{ashie05} Y.~Ashie \textit{et al.} (Super-Kamiokande), Phys.\ Rev.\ D \textbf{71}, 112005 (2005).
+\bibitem{kajita} T.~Kajita, Rev.\ Mod.\ Phys.\ \textbf{88}, 030501 (2016).
+\bibitem{richard16} E.~Richard \textit{et al.} (Super-Kamiokande), Phys.\ Rev.\ D \textbf{94}, 052001 (2016); HEPData ins1401192, DOI 10.17182/hepdata.76912.v1.
+\bibitem{honda15} M.~Honda, M.~Sajjad~Athar, T.~Kajita, K.~Kasahara, and S.~Midorikawa, Phys.\ Rev.\ D \textbf{92}, 023004 (2015).
+\bibitem{pdg} Particle Data Group, \textit{Review of Particle Physics} (2026).
+\bibitem{frontierphysics} B.~You, W.~Ke, R.~Rosenauer \textit{et al.}, \textit{FrontierPhysics: Evaluating Agents for End-to-End Physics Research}, arXiv:2611.06910 (2026).
+\bibitem{wilson} E.~B.~Wilson, J.\ Am.\ Stat.\ Assoc.\ \textbf{22}, 209 (1927).
+\end{thebibliography}
+
+\end{document}

@@ -1,7 +1,7 @@
 # Run from this folder. PYTHON can be overridden: make reproduce PYTHON=/path/to/python
 PYTHON ?= python
 
-.PHONY: reproduce test server-test agent agent-dry analysis open open-memory open-analysis pipeline pipeline-refresh baseline notebook clean
+.PHONY: reproduce test server-test agent agent-dry analysis open open-memory open-analysis pipeline pipeline-refresh baseline notebook paper clean
 
 reproduce:  ## Verify inputs, compute R (layer C), compare with P, write results/
 	PYTHONPATH=src $(PYTHON) -m atmflux.reproduce
@@ -41,6 +41,9 @@ baseline:  ## A0 baseline: 15 API calls (needs ANTHROPIC_API_KEY)
 
 notebook:  ## Re-execute the lab notebook in place (the kernel uses the same Python as $(PYTHON))
 	PATH="$$(dirname "$$(command -v $(PYTHON))"):$$PATH" $(PYTHON) -m jupyter nbconvert --to notebook --execute --inplace lab_notebook_aguilar_mayorga.ipynb
+
+paper:  ## Compile the paper (needs pdflatex with RevTeX 4.2); figures are read from results/
+	cd paper && pdflatex -interaction=nonstopmode -halt-on-error paper_final_aguilar_mayorga.tex >/dev/null && pdflatex -interaction=nonstopmode -halt-on-error paper_final_aguilar_mayorga.tex | tail -1
 
 clean:  ## Remove generated outputs (inputs in data/ are never touched)
 	rm -f results/R_values.json results/run_log.jsonl results/R_comparison.pdf

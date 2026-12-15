@@ -1,7 +1,9 @@
 # Reproducing the atmospheric-neutrino anomaly from public data, with and without AI
 
 PHYS 7440 (Generative AI in Physics Research), final project. Author: Andrea Aguilar-Mayorga.
-Status on 2026-12-14: **layer C complete and reproducible; data ingestion pipeline (HW9) done; MCP server `atmflux-mcp` implemented and tested; part 1 (pre-registered, every analysis choice given): 45/45 agent answers within 2 % of R_C; part 2 (exploratory, open task with a hidden counterfactual and a memory probe, 6 model/effort configurations): done.**
+Status on 2026-12-15 (`v1.0-final`): **paper written ([`paper/paper_final_aguilar_mayorga.pdf`](paper/paper_final_aguilar_mayorga.pdf)); layer C complete and reproducible; data ingestion pipeline (HW9) done; MCP server `atmflux-mcp` implemented and tested; part 1 (pre-registered, every analysis choice given): 45/45 agent answers within 2 % of R_C; part 2 (exploratory, open task with a hidden counterfactual and a memory probe, 6 model/effort configurations): done.**
+
+**Deliverables:** [paper](paper/paper_final_aguilar_mayorga.pdf) ([source](paper/paper_final_aguilar_mayorga.tex)) · [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) · [`BUG_LOG.md`](BUG_LOG.md) · [`claim_trace_aguilar_mayorga.md`](claim_trace_aguilar_mayorga.md) · [`ethics_statement_aguilar_mayorga.md`](ethics_statement_aguilar_mayorga.md) · [`self_assessment_aguilar_mayorga.md`](self_assessment_aguilar_mayorga.md) · [`provenance_aguilar_mayorga.json`](provenance_aguilar_mayorga.json) · [`lab_notebook_aguilar_mayorga.ipynb`](lab_notebook_aguilar_mayorga.ipynb) · [`src/atmflux/data_pipeline_aguilar_mayorga.py`](src/atmflux/data_pipeline_aguilar_mayorga.py)
 
 ## Research question
 
@@ -30,8 +32,8 @@ The project keeps three layers strictly separate:
 ## Quick start (reproduce the main result)
 
 ```bash
-git clone git@github.com:Andrea-Mayorga/ai-physics-Aguilar-Mayorga.git
-cd ai-physics-Aguilar-Mayorga/atm_nu_double_ratio
+git clone git@github.com:Andrea-Mayorga/ai-physics-Aguilar-Mayorga-hwk1.git
+cd ai-physics-Aguilar-Mayorga-hwk1/atm_nu_double_ratio
 conda env create -f environment.yml
 conda activate atm-nu-double-ratio
 make reproduce
@@ -39,6 +41,8 @@ make test
 ```
 
 Without conda: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`, then `make reproduce`.
+
+The paper's other figures and numbers come from the stored model runs, re-analysed offline: `make analysis` (part 1, Fig. 2) and `make open-analysis` (part 2, Fig. 3 and Table I); `make paper` compiles the PDF. Every source of randomness and how it is controlled is in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 Runtime: under 2 seconds on a laptop. No internet access and **no API key** are needed: the input data are committed in `data/` and checked against their SHA-256.
 
 Optional steps:
@@ -69,7 +73,7 @@ Expected values (σ ∝ E weighting, the primary definition), to ±0.001:
 
 Robustness (flux weighting, k = 0): R_sub = 0.572, R_multi = 0.695.
 Published values: Super-K 0.658 ± 0.038 and 0.702 +0.106/−0.105; Kamiokande 0.60 +0.078/−0.071 and 0.57 +0.106/−0.099.
-Every number above is traced to its output in [`claim_trace.md`](claim_trace.md).
+Every number above is traced to its output in [`claim_trace_aguilar_mayorga.md`](claim_trace_aguilar_mayorga.md).
 
 **Physical result:** R = 1 is excluded in both samples. The difference between R_sub and R_multi (0.60 vs 0.70) is **not significant** and is not claimed as a result. The Super-K spectra and the Super-K R share the same detector, so that comparison is a consistency check; Kamiokande is independent.
 
@@ -184,7 +188,7 @@ make open-analysis # no API
 
 ```
 atm_nu_double_ratio/
-├── Makefile                 make reproduce | test | server-test | pipeline | baseline | agent | analysis | open | open-memory | open-analysis | notebook | clean
+├── Makefile                 make reproduce | test | server-test | pipeline | baseline | agent | analysis | open | open-memory | open-analysis | notebook | paper | clean
 ├── data/                    public inputs (= raw cache) + provenance.json (expected SHA-256); cache/ (SQLite, git-ignored)
 ├── results/                 outputs of make reproduce, A0, part 1 (agent_*) and part 2 (open_*)
 ├── provenance_aguilar_mayorga.json   provenance record of the last pipeline run
@@ -206,7 +210,11 @@ atm_nu_double_ratio/
 │   ├── proposal_figure.py   figure C vs P
 │   └── feasibility.py       original feasibility check (chi², oscillation)
 ├── tests/                   pytest: physics limits, R definition, reproducibility, pipeline, A0 parsing, MCP server, agent client, open task
-└── claim_trace.md           every quantitative claim → output file and key
+├── paper/                   paper_final_aguilar_mayorga.tex / .pdf (make paper)
+├── REPRODUCIBILITY.md       sources of randomness and how they are controlled
+├── BUG_LOG.md               bugs and failures, with category, code, fix and test
+├── ethics_statement_aguilar_mayorga.md  AI tools & ethics statement
+└── claim_trace_aguilar_mayorga.md       every quantitative claim → output file and key
 ```
 
 ## Tests
@@ -223,18 +231,18 @@ atm_nu_double_ratio/
 ## Randomness and secrets
 
 - The analysis is **deterministic**: no random numbers, so there is no seed. `test_output_is_deterministic` checks byte-identical output.
-- Layer C and the data pipeline need **no API key**. `make baseline` (and the future agent runs) read `ANTHROPIC_API_KEY` from the environment, or from a git-ignored `.env` via `python-dotenv`; [`.env.example`](.env.example) shows the variable name. No key is stored in any committed file, and the script stops before sending anything if the key is missing.
-- Model runs are stochastic and cannot be seeded; reproducibility comes from recording everything: `results/a0_baseline.json` stores the model ID, effort, thinking mode, SDK version, prompts, full answers, thinking summaries and token usage. Agent runs will also record the tool-server version and input hashes.
+- Layer C and the data pipeline need **no API key**. The API targets (`make baseline`, `agent`, `open`, `open-memory`) read `ANTHROPIC_API_KEY` from the environment, or from a git-ignored `.env` via `python-dotenv`; [`.env.example`](.env.example) shows the variable name. No key is stored in any committed file, and the script stops before sending anything if the key is missing.
+- Model runs are stochastic and cannot be seeded; reproducibility comes from recording everything: `results/a0_baseline.json` stores the model ID, effort, thinking mode, SDK version, prompts, full answers, thinking summaries and token usage; the agent runs (`agent_runs.json`, `agent_ablation.json`, `open_runs.json`, `open_memory.json`) also record every tool call and tool result. Details: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
-## What is not done yet
+## Possible follow-ups
 
-- Paper, REPRODUCIBILITY.md, BUG_LOG.md, fresh-clone check and `v1.0-final` tag (planned for 2026-12-15).
-- Part 2 follow-ups: more runs per cell, several counterfactual scales, and prompts that do or do not allow changing the definition of R.
+- Part 2 with more runs per cell, several counterfactual scales, and prompts that do or do not allow changing the definition of R.
+- Quantify the antineutrino cross-section approximation and the visible-vs-neutrino-energy cut.
 
 
 ## AI use statement
 
-Portions of this code and documentation were developed with Claude (Anthropic), through claude.ai and Claude Code, between October and December 2026. The author (human, Andrea Aguilar Mayorga) chose the research question, the project design based on the intended goal, the physics definitions, and the evaluation design. 
+Portions of this code and documentation were developed with Claude (Anthropic), through claude.ai and Claude Code, between October and December 2026. The author (human, Andrea Aguilar Mayorga) chose the research question, the project design based on the intended goal, the physics definitions, and the evaluation design. The full statement (tools and versions, use, verification, limitations) is in [`ethics_statement_aguilar_mayorga.md`](ethics_statement_aguilar_mayorga.md) and in the paper.
 
 Every number reported here is produced by the code in this folder and checked by the tests and by the comparison with independent published values. Layer C uses no AI at run time.
 
