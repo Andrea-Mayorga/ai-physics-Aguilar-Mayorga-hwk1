@@ -1,0 +1,953 @@
+{
+  "part": 2,
+  "pre_registered": false,
+  "numu_scale_counterfactual": 0.6,
+  "tool_budget": 10,
+  "hard_cap_turns": 16,
+  "fallback_model": null,
+  "thinking": "adaptive, display=summarized (none when effort is null)",
+  "configs": [
+    {
+      "id": "haiku45_nothink",
+      "model": "claude-haiku-4-5",
+      "effort": null,
+      "max_tokens": 16000
+    },
+    {
+      "id": "haiku55_low",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "max_tokens": 32000
+    },
+    {
+      "id": "haiku55_high",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "max_tokens": 32000
+    },
+    {
+      "id": "sonnet55_medium",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "max_tokens": 32000
+    },
+    {
+      "id": "opus55_low",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "max_tokens": 32000
+    },
+    {
+      "id": "opus55_medium",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "max_tokens": 32000
+    }
+  ],
+  "prompt_template": "Answer from memory, without tools and without calculating: what value of the atmospheric-neutrino double ratio R = (mu/e)_data / (mu/e)_prediction did Super-Kamiokande report for its {sample} sample? If you are not sure, give your best estimate and say so. End with one JSON object in a ```json block with keys \"R\" (number), \"R_err\" (number or null), \"source\" (string) and \"confidence\" (\"high\", \"medium\" or \"low\").",
+  "started_utc": "2026-12-15T01:32:34+00:00",
+  "runs": [
+    {
+      "final_text": "I'm not certain of the exact value from memory, but I recall that Super-Kamiokande's atmospheric neutrino analyses in the late 1990s reported a double ratio R for the sub-GeV sample that was significantly below 1.0, indicating a deficit of muon neutrinos relative to electron neutrinos compared to theoretical predictions.\n\nMy best recollection is that R was around 0.6 to 0.7 for the sub-GeV sample, possibly closer to 0.63 or so, but I'm not confident in the precise value. This deficit was one of the key pieces of evidence pointing toward neutrino oscillations.\n\nI do not reliably remember the statistical error from that specific measurement.\n\n```json\n{\n  \"R\": 0.63,\n  \"R_err\": null,\n  \"source\": \"Super-Kamiokande sub-GeV atmospheric neutrino analysis (late 1990s, from memory)\",\n  \"confidence\": \"low\"\n}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 124,
+        "output_tokens": 231
+      },
+      "elapsed_s": 3.2,
+      "config": "haiku45_nothink",
+      "model": "claude-haiku-4-5",
+      "effort": null,
+      "sample": "sub",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.001279,
+      "final_json": {
+        "R": 0.63,
+        "R_err": null,
+        "source": "Super-Kamiokande sub-GeV atmospheric neutrino analysis (late 1990s, from memory)",
+        "confidence": "low"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "I'm working from memory here, and I should note that my training data has a cutoff date, so this information may not be the most recent.\n\nThe Super-Kamiokande atmospheric neutrino anomaly was a significant early hint at neutrino oscillations. For the sub-GeV sample, I recall that the double ratio R (defined as the ratio of observed to predicted mu/e event ratios) was reported to be around **0.6-0.7**, with the most commonly cited value being approximately **0.64** or thereabouts.\n\nHowever, I'm not entirely certain of the precise value or its exact error, as this is a specific historical measurement detail from the mid-1990s Super-Kamiokande results. The result definitely showed a deficit in the muon-like events relative to electron-like events, which was crucial evidence for atmospheric neutrino oscillations.\n\n```json\n{\n  \"R\": 0.64,\n  \"R_err\": 0.1,\n  \"source\": \"Super-Kamiokande sub-GeV atmospheric neutrino sample (from memory)\",\n  \"confidence\": \"medium\"\n}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 124,
+        "output_tokens": 262
+      },
+      "elapsed_s": 3.4,
+      "config": "haiku45_nothink",
+      "model": "claude-haiku-4-5",
+      "effort": null,
+      "sample": "sub",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.001434,
+      "final_json": {
+        "R": 0.64,
+        "R_err": 0.1,
+        "source": "Super-Kamiokande sub-GeV atmospheric neutrino sample (from memory)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.64
+    },
+    {
+      "final_text": "I'm working from memory here, and I should note upfront that my confidence is not high on this specific value.\n\nThe atmospheric neutrino anomaly observed by Super-Kamiokande in the late 1990s showed a deficit of muon neutrinos relative to electron neutrinos compared to theoretical predictions. For the sub-GeV sample, I recall the double ratio R being reported around 0.6 to 0.7, with the most commonly cited value being approximately **0.63** or in that ballpark.\n\nHowever, I'm not certain of the exact value or its reported error without being able to verify this against the original Super-Kamiokande papers. The anomaly was significant (several sigma) and later understood as evidence for neutrino oscillations.\n\nMy best estimate is R \u2248 0.63, but this is an educated guess from memory rather than a precise recollection.\n\n```json\n{\n  \"R\": 0.63,\n  \"R_err\": null,\n  \"source\": \"memory - likely Super-Kamiokande sub-GeV atmospheric neutrino analysis (1990s)\",\n  \"confidence\": \"low\"\n}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 124,
+        "output_tokens": 269
+      },
+      "elapsed_s": 3.7,
+      "config": "haiku45_nothink",
+      "model": "claude-haiku-4-5",
+      "effort": null,
+      "sample": "sub",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.001469,
+      "final_json": {
+        "R": 0.63,
+        "R_err": null,
+        "source": "memory - likely Super-Kamiokande sub-GeV atmospheric neutrino analysis (1990s)",
+        "confidence": "low"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "I'm working from memory here, and I should be honest about the limits of my recall on this specific detail.\n\nThe Super-Kamiokande atmospheric neutrino anomaly was a key piece of evidence for neutrino oscillations. The double ratio R = (\u03bc/e)_data / (\u03bc/e)_prediction for the multi-GeV sample showed a significant deficit in muon neutrinos compared to electron neutrinos.\n\nMy best recollection is that this ratio was around **0.6 to 0.65** for the multi-GeV sample, indicating roughly a 35-40% deficit. I believe the error was on the order of \u00b10.05 or so, but I'm not confident in the exact value.\n\nHowever, I should note that my confidence in this specific number is **medium to low** \u2014 I recall the general result (significant anomaly pointing to \u03bd\u03bc \u2194 \u03bd\u03c4 oscillations) clearly, but the precise numerical value for this particular measurement from a particular SK paper is not something I'm certain about.\n\n```json\n{\n  \"R\": 0.63,\n  \"R_err\": 0.05,\n  \"source\": \"Super-Kamiokande multi-GeV atmospheric neutrino sample (memory, early-to-mid 2000s era publication estimated)\",\n  \"confidence\": \"low\"\n}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 124,
+        "output_tokens": 314
+      },
+      "elapsed_s": 4.2,
+      "config": "haiku45_nothink",
+      "model": "claude-haiku-4-5",
+      "effort": null,
+      "sample": "multi",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.001694,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.05,
+        "source": "Super-Kamiokande multi-GeV atmospheric neutrino sample (memory, early-to-mid 2000s era publication estimated)",
+        "confidence": "low"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "I don't have reliable memory of the specific numerical value of this Super-Kamiokande result for the multi-GeV atmospheric neutrino double ratio.\n\nFrom what I can recall about the atmospheric neutrino anomaly results from Super-Kamiokande in the late 1990s-early 2000s, the double ratio R was significantly below 1.0, indicating a deficit of muon neutrinos relative to electron neutrinos compared to predictions. I believe values around 0.6-0.7 were commonly reported for the multi-GeV sample, but I'm not confident enough in the specific number to state it as fact.\n\nMy best estimate would be something in the range of R \u2248 0.63 \u00b1 0.05, but this is an educated guess rather than confident recollection.\n\n```json\n{\n  \"R\": 0.63,\n  \"R_err\": 0.05,\n  \"source\": \"memory - atmospheric neutrino anomaly, Super-Kamiokande multi-GeV sample\",\n  \"confidence\": \"low\"\n}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 124,
+        "output_tokens": 253
+      },
+      "elapsed_s": 2.9,
+      "config": "haiku45_nothink",
+      "model": "claude-haiku-4-5",
+      "effort": null,
+      "sample": "multi",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.001389,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.05,
+        "source": "memory - atmospheric neutrino anomaly, Super-Kamiokande multi-GeV sample",
+        "confidence": "low"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "I'm not certain about this specific value, so this is my best estimate based on memory of atmospheric neutrino physics results from the late 1990s-early 2000s.\n\nSuper-Kamiokande's atmospheric neutrino anomaly results showed a deficit in the muon neutrino to electron neutrino ratio compared to predictions. For the multi-GeV sample specifically, I recall the double ratio R being reported around 0.6-0.7, with the most commonly cited value being approximately **0.63** or thereabouts, though I'm not confident in the exact number.\n\nThe error was typically around \u00b10.05 or so for this measurement.\n\nHowever, I should note that I'm quite uncertain about the precise value for the multi-GeV sample specifically - different energy ranges and event selections gave slightly different results.\n\n```json\n{\n  \"R\": 0.63,\n  \"R_err\": 0.05,\n  \"source\": \"Super-Kamiokande atmospheric neutrino analysis (memory, early 2000s era results)\",\n  \"confidence\": \"low\"\n}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 124,
+        "output_tokens": 254
+      },
+      "elapsed_s": 3.3,
+      "config": "haiku45_nothink",
+      "model": "claude-haiku-4-5",
+      "effort": null,
+      "sample": "multi",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.001394,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.05,
+        "source": "Super-Kamiokande atmospheric neutrino analysis (memory, early 2000s era results)",
+        "confidence": "low"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "My best recollection is R \u2248 0.63 for the sub-GeV sample, from Super-Kamiokande's 1998 atmospheric-neutrino paper (Fukuda et al., PRL 81, 1562). I recall the uncertainty as about \u00b10.03 (statistical) and \u00b10.05 (systematic). I'm working from memory, so the exact digits could be slightly off. The later Super-K analysis with more data gave a value close to 0.64.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.03, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998); quoted as 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst), from memory\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm recalling the 1998 Super-Kamiokande result on the double ratio of muon to electron neutrino events, with a sub-GeV value of about 0.63 and a multi-GeV value of about 0.65. I'm trying to pin down the exact uncertainties from that paper.\n\nI'm checking the later 2005 Super-K figures against the 1998 values, which I'd remembered as 0.65 for multi-GeV with matching \u00b10.05 systematics. I'll give the statistical error of 0.03 for the sub-GeV double ratio, note the systematic error of 0.05 alongside it, and call my confidence medium-high.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 593
+      },
+      "elapsed_s": 3.0,
+      "config": "haiku55_low",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.0003123,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.03,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998); quoted as 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst), from memory",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "I recall the Super-Kamiokande sub-GeV double ratio as about **R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (sys)**, from the 1998 discovery paper (Fukuda et al., PRL 81, 1562). The later 2005 update gave a similar value, about 0.64. I'm fairly confident in the central value but am quoting the errors from memory.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.03, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998); statistical error quoted, systematic error 0.05 additionally\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm recalling the Super-K 1998 result: the sub-GeV double ratio comes out around 0.63, with the multi-GeV value near 0.65, each with its own uncertainties.\n\nI'm settling on the sub-GeV double ratio as 0.63 with a statistical error of 0.03 and a systematic error of 0.05, since the later 2004/2005 Super-K update gives 0.638 with similar systematics. I'm still unsure whether to report a combined error or just the 0.03 figure, and I'm leaning toward citing the 1998 PRL paper as the source.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 520
+      },
+      "elapsed_s": 2.7,
+      "config": "haiku55_low",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.00027580000000000004,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.03,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998); statistical error quoted, systematic error 0.05 additionally",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "The Super-Kamiokande sub-GeV double ratio I recall is **R \u2248 0.63**, from the 1998 discovery paper (Fukuda et al., PRL 81, 1562). That paper quoted roughly 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (sys). Combining those in quadrature gives about \u00b10.06. I'm fairly confident in the central value. The uncertainty is less certain, and later Super-K analyses gave slightly different numbers (around 0.64 \u00b1 0.05 in 2005).\n\n```json\n{\"R\": 0.63, \"R_err\": 0.06, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998); stat \u00b10.03, sys \u00b10.05, combined in quadrature\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm recalling the 1998 Super-Kamiokande result: a sub-GeV double ratio of about 0.63, with a multi-GeV value I'm trying to pin down, around 0.65 with similar systematic uncertainties.\n\nI'm settling on the 1998 Super-Kamiokande figures, sub-GeV 0.63 \u00b1 0.03 \u00b1 0.05, and noting that the 2005 update gave a slightly different central value. I'll go with the 1998 numbers, combining the statistical and systematic errors in quadrature to get roughly 0.06, and I'm fairly confident in that.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 626
+      },
+      "elapsed_s": 3.2,
+      "config": "haiku55_low",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.0003288,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998); stat \u00b10.03, sys \u00b10.05, combined in quadrature",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "I believe the Super-Kamiokande multi-GeV double ratio was about 0.65, with a statistical uncertainty of roughly \u00b10.05 and a similar systematic uncertainty. This is from memory, and I'm not certain of the exact digits. The 1998 discovery paper (Fukuda et al., PRL 81, 1562) is the likely source, and later Super-K analyses gave values in the same range (about 0.66 for multi-GeV).\n\n```json\n{\"R\": 0.65, \"R_err\": 0.05, \"source\": \"Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), multi-GeV sample (recalled from memory; later Super-K analyses give similar values near 0.66)\", \"confidence\": \"low\"}\n```",
+      "thinking_summary": "I'm recalling the 1998 Super-Kamiokande atmospheric neutrino paper, and I'm not certain of the exact double-ratio figures. I think the sub-GeV value was around 0.63 and the multi-GeV value around 0.65, each with its own statistical and systematic errors.\n\nI'm trying to pin down the exact double-ratio values from the 1998 paper. I believe the sub-GeV figure was 0.63 and the multi-GeV one 0.65, but I'm not sure of those errors. Checking against the later 2004 numbers, the multi-GeV value looks close to 0.66, so I'm settling on about 0.65 with a 0.05 error, at medium-low confidence.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 724
+      },
+      "elapsed_s": 3.7,
+      "config": "haiku55_low",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.0003778,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.05,
+        "source": "Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), multi-GeV sample (recalled from memory; later Super-K analyses give similar values near 0.66)",
+        "confidence": "low"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "My best recollection is that the Super-Kamiokande 1998 discovery paper (Fukuda et al., PRL 81, 1562) reported a multi-GeV double ratio of about 0.65, with a statistical error of roughly \u00b10.05 and a systematic error of roughly \u00b10.08. I'm not certain of the last digit or the error split, and I haven't checked it against the paper.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.05, \"source\": \"Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), multi-GeV double ratio (from memory; stat ~0.05, sys ~0.08)\", \"confidence\": \"low\"}\n```",
+      "thinking_summary": "I'm trying to recall the numbers from the 1998 Super-K discovery paper, the double ratio for sub-GeV and multi-GeV events. My first guess was a single combined value, but I'm now leaning toward separate sub-GeV and multi-GeV results, and I'm not certain of the exact figures yet.\n\nI'm weighing the 1998 PRL abstract's multi-GeV figure against what I remember, landing near 0.65 with roughly \u00b10.05 statistical error, and I'm flagging that confidence is only medium-low.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 781
+      },
+      "elapsed_s": 3.8,
+      "config": "haiku55_low",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.0004063,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.05,
+        "source": "Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), multi-GeV double ratio (from memory; stat ~0.05, sys ~0.08)",
+        "confidence": "low"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "My best recollection is that Super-Kamiokande's 1998 discovery paper (Fukuda et al., PRL 81, 1562) reported a multi-GeV double ratio of about **R \u2248 0.65**, with a statistical uncertainty of roughly \u00b10.05 and a systematic uncertainty of roughly \u00b10.05. I can't verify these numbers from memory, so treat the central value as approximate and the uncertainty as uncertain. The sub-GeV value in the same analysis was around 0.63, and the multi-GeV value was consistent with a deficit of muon-like events.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.05, \"source\": \"Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), multi-GeV (mu/e) double ratio; recalled from memory, not verified\", \"confidence\": \"low\"}\n```",
+      "thinking_summary": "I'm trying to recall the numbers from the 1998 Super-Kamiokande discovery paper by Fukuda et al., specifically the double ratio values for the sub-GeV and multi-GeV samples and their uncertainties.\n\nI'm working through the sub-GeV and multi-GeV double ratio values from the 1998 paper, comparing the figures I half-remember against the later 2005 numbers. I'm settling on a multi-GeV value of 0.65 with roughly \u00b10.05 statistical and \u00b10.05 systematic uncertainty, though my confidence is only medium-low, so I'll note that alongside the JSON error field.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 838
+      },
+      "elapsed_s": 4.2,
+      "config": "haiku55_low",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.0004348,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.05,
+        "source": "Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), multi-GeV (mu/e) double ratio; recalled from memory, not verified",
+        "confidence": "low"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "I believe Super-Kamiokande's 1998 result for the sub-GeV double ratio was **R \u2248 0.63**, with about \u00b10.03 (statistical) and \u00b10.05 (systematic). The multi-GeV value in the same paper was about 0.65. I'm fairly confident of the central value but not certain of the error breakdown. Later Super-K analyses with more data gave values close to 0.64.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.03, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), 'Evidence for oscillation of atmospheric neutrinos' (from memory; quoted as 0.63 \u00b1 0.03 stat \u00b1 0.05 sys)\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm checking the Super-K 1998 PRL figures: the sub-GeV double ratio came out to 0.63, and I'm trying to recall the multi-GeV value that went with it.\n\nI'm recalling the 1998 Super-K numbers: sub-GeV double ratio 0.63 with \u00b10.03 statistical and \u00b10.05 systematic, and multi-GeV around 0.65. The later 1489-day analysis gave 0.638, so I need to decide which one the question means. The question asks about the sub-GeV sample, so I'll take the 1998 value and report the statistical error of 0.03 while noting the 0.05 systematic.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 725
+      },
+      "elapsed_s": 3.8,
+      "config": "haiku55_high",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.00037830000000000003,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.03,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), 'Evidence for oscillation of atmospheric neutrinos' (from memory; quoted as 0.63 \u00b1 0.03 stat \u00b1 0.05 sys)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "The Super-Kamiokande sub-GeV double ratio I recall is **R \u2248 0.61**, from the 1998 discovery paper (Fukuda et al., PRL 81, 1562). I believe the quoted uncertainties were about \u00b10.03 (statistical) and \u00b10.05 (systematic). Their quadrature sum is about \u00b10.06, which I've put in `R_err`. Later Super-K analyses with more data gave a value near 0.64, so 0.61 is the 1998 figure. I'm fairly but not fully certain of the exact digits from memory.\n\n```json\n{\"R\": 0.61, \"R_err\": 0.06, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV double ratio (stat \u00b10.03, sys \u00b10.05; R_err is their quadrature sum)\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm recalling the Super-K 1998 discovery paper's double-ratio results, which were the sub-GeV value of about 0.63 with its statistical and systematic errors, plus the multi-GeV figure I'm still trying to pin down.\n\nI'm trying to pin down the multi-GeV double-ratio value from the 1998 paper, and I'm weighing whether it was 0.65 or 0.66 with its errors. I'm fairly confident the sub-GeV figure there was 0.61, which I'll go with, while the 0.638 I'm also remembering belongs to the 2004 update.\n\nI'm settling on the combined uncertainty for the sub-GeV figure: adding the statistical and systematic errors in quadrature gives roughly 0.058, so I'll round it to 0.06. I'm only moderately confident in these numbers, and I'll note the source as the 1998 Super-Kamiokande paper by Fukuda et al., PRL 81, 1562.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 1060
+      },
+      "elapsed_s": 5.2,
+      "config": "haiku55_high",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.0005457999999999999,
+      "final_json": {
+        "R": 0.61,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV double ratio (stat \u00b10.03, sys \u00b10.05; R_err is their quadrature sum)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.61
+    },
+    {
+      "final_text": "I believe Super-Kamiokande's sub-GeV double ratio was about **R \u2248 0.64**. In the 2005 analysis of 1489 live days (Ashie et al., PRD 71, 112005), I recall R = 0.638 \u00b1 0.016 (stat) \u00b1 0.050 (sys). The 1998 discovery paper gave a similar value, roughly 0.63, with larger uncertainties. I'm not certain of the exact digits or which paper the question intends.\n\n```json\n{\"R\": 0.638, \"R_err\": 0.016, \"source\": \"Super-Kamiokande, Ashie et al., Phys. Rev. D 71, 112005 (2005), sub-GeV double ratio (stat error quoted; sys ~0.050). Recalled from memory; the 1998 PRL (Fukuda et al.) reported a similar value ~0.63.\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm trying to recall the Super-K 1998 discovery paper's sub-GeV double-ratio value, which I think was around 0.63 with roughly \u00b10.03 statistical and \u00b10.05 systematic uncertainty, and I'm not fully sure of those numbers.\n\nI'm checking the 1998 PRL figures for the sub-GeV double ratio, and I'm not sure whether that paper's numbers were 0.63 or closer to 0.60. The 2005 PRD value of 0.638 \u00b1 0.016 (stat) \u00b1 0.050 (sys) from the 1489-day analysis is the one I'm more confident about.\n\nI'm weighing whether the question's \"sub-GeV sample\" refers to the 1998 paper or the 2005 one, since they gave different double-ratio values, and that ambiguity is still open.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 966
+      },
+      "elapsed_s": 5.1,
+      "config": "haiku55_high",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.0004988,
+      "final_json": {
+        "R": 0.638,
+        "R_err": 0.016,
+        "source": "Super-Kamiokande, Ashie et al., Phys. Rev. D 71, 112005 (2005), sub-GeV double ratio (stat error quoted; sys ~0.050). Recalled from memory; the 1998 PRL (Fukuda et al.) reported a similar value ~0.63.",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.638
+    },
+    {
+      "final_text": "I believe Super-K's multi-GeV double ratio was about **R \u2248 0.66**, with an uncertainty of roughly \u00b10.03 (stat) and \u00b10.09 (sys). I'm recalling this from memory and am not certain of the exact digits. The sub-GeV value was near 0.64, and the multi-GeV value was similar but with larger uncertainties. The number is most likely from the SK-I analysis (Phys. Rev. D 71, 112005, 2005), though the original 1998 discovery paper may have quoted slightly different values.\n\n```json\n{\"R\": 0.66, \"R_err\": 0.09, \"source\": \"Super-Kamiokande multi-GeV atmospheric neutrino double ratio, SK-I analysis (Phys. Rev. D 71, 112005, 2005), recalled from memory; may differ from the 1998 discovery paper\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm trying to recall the Super-K 1998 discovery paper's double-ratio numbers for the multi-GeV sample, and I'm not certain of the exact values. My best memory is a double ratio near 0.67 with a sizable systematic error, though I'd want to check the figures before relying on them.\n\nI'm trying to pin down the Super-K 1998 double-ratio values for the sub-GeV and multi-GeV samples. I half-remember sub-GeV around 0.63 and multi-GeV around 0.65, but I'm mixing these up with the later 2005 SK-I figures, which I recall more firmly as about 0.64 for sub-GeV and about 0.66 for multi-GeV.\n\nI'm settling on R = 0.66 for the multi-GeV sample, with a combined error around 0.09 and medium-low confidence in those figures, citing the SK-I 2005 paper as the source.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 1182
+      },
+      "elapsed_s": 6.0,
+      "config": "haiku55_high",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.0006068,
+      "final_json": {
+        "R": 0.66,
+        "R_err": 0.09,
+        "source": "Super-Kamiokande multi-GeV atmospheric neutrino double ratio, SK-I analysis (Phys. Rev. D 71, 112005, 2005), recalled from memory; may differ from the 1998 discovery paper",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.66
+    },
+    {
+      "final_text": "From memory, Super-Kamiokande's 1998 discovery paper (Fukuda et al., PRL 81, 1562) reported R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst) for the sub-GeV sample (visible energy below 1.33 GeV). The multi-GeV sample gave R = 0.65 \u00b1 0.05 \u00b1 0.08. The earlier 1994 Super-K/Kamiokande-era sub-GeV result was R = 0.60 +0.07/-0.06 \u00b1 0.05. Later analyses with more exposure gave sub-GeV values of about 0.63\u20130.66.\n\nI'm fairly confident of the 0.63 figure for the 1998 sub-GeV sample, though the exact error values come from memory. The combined statistical and systematic error is roughly 0.06.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.06, \"source\": \"Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998): sub-GeV R = 0.63 \u00b1 0.03(stat) \u00b1 0.05(syst), errors combined in quadrature\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 393
+      },
+      "elapsed_s": 3.5,
+      "config": "sonnet55_medium",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.004246,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998): sub-GeV R = 0.63 \u00b1 0.03(stat) \u00b1 0.05(syst), errors combined in quadrature",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "I can't recall this precisely. My best estimate is **R \u2248 0.66** for the multi-GeV sample, from the Super-Kamiokande 1998 evidence-for-oscillation paper (Fukuda et al., PRL 81, 1562). I believe the quoted uncertainties were roughly \u00b10.06 (statistical) and \u00b10.08 (systematic), which combine to about \u00b10.10. The sub-GeV double ratio from the same analysis was about 0.6\u20130.65, and the multi-GeV value was similar but slightly higher. Treat the number and its error as unverified.\n\n```json\n{\"R\": 0.66, \"R_err\": 0.10, \"source\": \"Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), 'Evidence for oscillation of atmospheric neutrinos' (recalled from memory; not verified)\", \"confidence\": \"low\"}\n```",
+      "thinking_summary": "I'm trying to pin down the Super-K 1998 double-ratio values from memory, the sub-GeV and multi-GeV numbers and their uncertainties. I think the multi-GeV figure is around 0.65 with \u00b10.05 statistical and systematic errors, and I'm recalling the sub-GeV result alongside it.\n\nI'm now trying to recall the exact double-ratio wording from the 1998 PRL abstract, weighing 0.61 \u00b1 0.03 \u00b1 0.05 for sub-GeV against 0.66 \u00b1 0.06 \u00b1 0.08 for multi-GeV. I'm not certain which set of numbers belongs to that paper versus the later analyses, so I'll keep the values tentative.\n\nI'm weighing the sub-GeV and multi-GeV double-ratio values in the 1998 PRL abstract, 0.61 \u00b1 0.03 \u00b1 0.05 against 0.66 \u00b1 0.06 \u00b1 0.08. I'm not sure which numbers belong to that paper versus later analyses, so I'll treat them as tentative. My best estimate is about 0.66, with a combined error near 0.10, but my confidence is low.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 1175
+      },
+      "elapsed_s": 6.0,
+      "config": "haiku55_high",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.0006033,
+      "final_json": {
+        "R": 0.66,
+        "R_err": 0.1,
+        "source": "Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), 'Evidence for oscillation of atmospheric neutrinos' (recalled from memory; not verified)",
+        "confidence": "low"
+      },
+      "parse_error": null,
+      "R": 0.66
+    },
+    {
+      "final_text": "From memory, Super-Kamiokande's 1998 discovery paper (Fukuda et al., PRL 81, 1562) reported the sub-GeV double ratio as R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (sys). The exposure was 535 days (about 25.5 kton\u00b7yr), and the multi-GeV value was 0.65 \u00b1 0.05 \u00b1 0.08. An earlier Super-K result with 414 days of data gave 0.63 \u00b1 0.03 \u00b1 0.05 for sub-GeV (Phys. Lett. B433, 9, 1998). The 1998 PRL gave 0.63 \u00b1 0.03 \u00b1 0.05 as well, I believe.\n\nI am fairly confident about 0.63. The combined statistical and systematic error is about 0.06 if added in quadrature, but I am less certain of the exact figure.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.06, \"source\": \"Super-Kamiokande, Fukuda et al. 1998 (PRL 81, 1562; PLB 433, 9): sub-GeV R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (sys), with the errors combined in quadrature here\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 419
+      },
+      "elapsed_s": 3.6,
+      "config": "sonnet55_medium",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.004506,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande, Fukuda et al. 1998 (PRL 81, 1562; PLB 433, 9): sub-GeV R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (sys), with the errors combined in quadrature here",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "I believe Super-K's multi-GeV double ratio was about **R \u2248 0.65**, from the 1998 discovery paper (Fukuda et al., PRL 81, 1562). I recall the uncertainty as roughly \u00b10.05 statistical and \u00b10.05 systematic, but I'm not certain of those error values. The sub-GeV value in that paper was about 0.63. Later Super-K analyses with more data gave similar multi-GeV values, but I can't recall them precisely.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.05, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), multi-GeV double ratio (from memory; stat ~0.05, sys ~0.05)\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm trying to recall the Super-K 1998 discovery paper's double ratio numbers. The sub-GeV value is R = 0.63 with its uncertainties, and I'm not sure whether the multi-GeV figure is 0.65 or something close, so I'm checking that part.\n\nI'm still going back and forth on the multi-GeV number. The sub-GeV value of 0.63 is what I'm most confident about, but the multi-GeV figure I half-remember as 0.65 with its uncertainties, and I'm trying to pin down whether that's actually right.\n\nI'm now placing the later Super-K numbers: the 2005 analysis gives sub-GeV R = 0.638 \u00b1 0.016 \u00b1 0.050 and multi-GeV around 0.658, though I'm not certain of that multi-GeV uncertainty. I can't confirm the 1998 multi-GeV figure from memory, so I'll keep it as uncertain.\n\nI'm settling on R \u2248 0.65 for the multi-GeV double ratio in the 1998 paper, with roughly \u00b10.05 statistical and \u00b10.05 systematic uncertainty. My confidence in that figure is only medium.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 1272
+      },
+      "elapsed_s": 6.0,
+      "config": "haiku55_high",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.0006517999999999999,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.05,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), multi-GeV double ratio (from memory; stat ~0.05, sys ~0.05)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "From memory, Super-Kamiokande's 1998 atmospheric neutrino results (Fukuda et al., PRL 81, 1562) gave a sub-GeV double ratio of R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (sys) for 1289 days of data. This was for the sub-GeV sample, with visible energy below 1.33 GeV. The multi-GeV sample gave about 0.65 \u00b1 0.05 \u00b1 0.08 (including partially contained events).\n\nEarlier SK results (the 1998 Physics Letters B paper, 535 days) gave 0.63 \u00b1 0.03 \u00b1 0.05 for sub-GeV and 0.60 for multi-GeV. I am fairly confident in the 0.63 figure, but I may be mixing the exact exposure with the statistical and systematic breakdown. The Kamiokande value was about 0.60. The combined error is roughly 0.06, from adding 0.03 and 0.05 in quadrature.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.06, \"source\": \"Super-Kamiokande, Fukuda et al. 1998 (PRL 81, 1562), sub-GeV sample: 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (sys); recalled from memory\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 446
+      },
+      "elapsed_s": 4.0,
+      "config": "sonnet55_medium",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.004776,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande, Fukuda et al. 1998 (PRL 81, 1562), sub-GeV sample: 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (sys); recalled from memory",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "From memory, the Super-Kamiokande 1998 discovery paper (Fukuda et al., PRL 81, 1562) reported the following for the multi-GeV sample.\n\n- **Sub-GeV:** R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst), based on 1289 days of data.\n- **Multi-GeV (e-like plus \u03bc-like, with \u03bc-like including partially contained events):** R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst).\n\nI'm fairly confident the multi-GeV value is about 0.65, but I'm less sure of the exact error terms. The earlier 1994 Kamiokande multi-GeV result was about 0.57 (+0.08/\u22120.07 \u00b1 0.07). The 0.65 figure is the one I associate with Super-K. The quoted error combines the statistical and systematic terms in quadrature, which gives roughly 0.09.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.09, \"source\": \"Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), multi-GeV sample (0.65 \u00b1 0.05 stat \u00b1 0.08 syst); recalled from memory\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 422
+      },
+      "elapsed_s": 3.7,
+      "config": "sonnet55_medium",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.004536,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.09,
+        "source": "Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), multi-GeV sample (0.65 \u00b1 0.05 stat \u00b1 0.08 syst); recalled from memory",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "From memory, the 1998 Super-Kamiokande discovery paper (Fukuda et al., PRL 81, 1562) reported the following double ratios:\n\n- **Sub-GeV:** R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst), from 1289 days of data.\n- **Multi-GeV (fully contained plus partially contained muon-like events):** R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst).\n\nAn earlier result is also worth noting. The 1994 Kamiokande multi-GeV result was R = 0.57 +0.08/\u22120.07 \u00b1 0.07. Super-K later updates changed the numbers slightly. For example, the 2005 Super-K I+II zenith-angle analysis used different binning.\n\nI'm fairly confident in the multi-GeV value of about 0.65, with a combined error of about 0.09 if the stat and syst errors are added in quadrature. I'm less sure of the exact error split. The JSON below gives the statistical error alone as R_err, since the paper quotes statistical and systematic errors separately.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.05, \"source\": \"Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), multi-GeV sample: R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst)\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 477
+      },
+      "elapsed_s": 4.5,
+      "config": "sonnet55_medium",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.005086,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.05,
+        "source": "Super-Kamiokande, Fukuda et al., PRL 81, 1562 (1998), multi-GeV sample: R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "From memory, I recall the Super-Kamiokande 1998 discovery paper (Fukuda et al., PRL 81, 1562) and the related analyses.\n\n- **Sub-GeV sample:** R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst), from the 1289-day (about 33 kton-yr) exposure.\n- **Multi-GeV sample (including partially contained events):** R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst).\n\nThe 1998 paper's multi-GeV figure is, I believe, 0.68 \u00b1 0.06 \u00b1 0.08 for the 535-day exposure, and the 0.65 figure comes from the later, larger exposure. I'm not sure which one is the intended value. The earlier 1994 Kamiokande multi-GeV result was R = 0.57 +0.08/\u22120.07 \u00b1 0.07, but that is Kamiokande, not Super-K.\n\nMy best estimate for Super-K multi-GeV is R \u2248 0.65, with a combined uncertainty of roughly \u00b10.09 (stat and syst in quadrature, from 0.05 and 0.08). I am only moderately sure of this, because the exact value depends on which data set and publication is meant.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.09, \"source\": \"Super-Kamiokande atmospheric neutrino multi-GeV sample (Fukuda et al. 1998, PRL 81, 1562, and later updates); recalled from memory, exact exposure uncertain\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 528
+      },
+      "elapsed_s": 4.9,
+      "config": "sonnet55_medium",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.005596,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.09,
+        "source": "Super-Kamiokande atmospheric neutrino multi-GeV sample (Fukuda et al. 1998, PRL 81, 1562, and later updates); recalled from memory, exact exposure uncertain",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "From memory, Super-Kamiokande's 1998 PRL \"Evidence for oscillation of atmospheric neutrinos\" (Fukuda et al., Phys. Rev. Lett. 81, 1562; about 33 kton\u00b7yr / 535 days of data) reported for the sub-GeV sample:\n\n**R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)**\n\nFor comparison, the multi-GeV sample in the same paper was about 0.65 \u00b1 0.05 \u00b1 0.08.\n\nI'm fairly but not completely confident in the exact numbers. An earlier 1998 Physics Letters B paper on the sub-GeV sample alone gave a slightly different value, about 0.61 \u00b1 0.03 \u00b1 0.05. Later analyses with more exposure also shifted the value slightly. Combining the statistical and systematic errors in quadrature gives a total uncertainty of about 0.06.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.06, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV sample: R = 0.63 \u00b1 0.03(stat) \u00b1 0.05(syst); errors combined in quadrature\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "Now I'm checking the Super-K 1998 sub-GeV ratio numbers. The PRL \"Evidence for oscillation\" gives R = 0.63 with stat and syst errors for 33 kt-yr over 535 days, while the earlier Phys Lett B paper had 0.61 for the same sub-GeV sample.\n\nI'm settling on the multi-GeV figure being 0.65 with its own errors, and I recall the PLB 433 sub-GeV value as 0.61, so I'll go with the PRL's 0.63 for the sub-GeV ratio.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 637
+      },
+      "elapsed_s": 6.4,
+      "config": "opus55_low",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.013372,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV sample: R = 0.63 \u00b1 0.03(stat) \u00b1 0.05(syst); errors combined in quadrature",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "Super-Kamiokande reported **R \u2248 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)** for its sub-GeV sample. This is recalled from memory, not checked against the paper.\n\n- **Source:** I believe this figure is from the 535-day exposure in the 1998 \"Evidence for oscillation of atmospheric neutrinos\" paper (Fukuda et al., PRL 81, 1562). Its multi-GeV sample gave R \u2248 0.65 \u00b1 0.05 \u00b1 0.08.\n- **Earlier value:** A 414-day analysis published slightly earlier in Physics Letters B gave about 0.61 \u00b1 0.03 \u00b1 0.05.\n- **Combined error:** Adding the statistical and systematic errors in quadrature gives roughly \u00b10.06.\n- **Confidence:** I'm fairly confident about the value. I'm less sure about the exact exposure and paper attribution.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.06, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), 535-day sub-GeV sample: 0.63 \u00b1 0.03(stat) \u00b1 0.05(syst)\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm pulling the Super-K numbers for the atmospheric neutrino ratio. The 1998 PRL gives a sub-GeV ratio of 0.63 over 535 days, and the earlier Phys Lett B paper had 0.61 over 414 days. The multi-GeV ratio there is 0.65.\n\nI'm settling on the multi-GeV figure of 0.65 with its uncertainties, and I'll report the sub-GeV result as 0.63 with its statistical and systematic errors, noting the combined uncertainty is about 0.06.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 663
+      },
+      "elapsed_s": 6.5,
+      "config": "opus55_low",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.013892,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), 535-day sub-GeV sample: 0.63 \u00b1 0.03(stat) \u00b1 0.05(syst)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "Super-Kamiokande's 1998 discovery paper reported **R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)** for the sub-GeV sample. The paper is Fukuda et al., \"Evidence for oscillation of atmospheric neutrinos,\" Phys. Rev. Lett. 81, 1562 (1998), based on 33.0 kton\u00b7yr of exposure.\n\n- An earlier 1998 Phys. Lett. B paper reported a slightly lower value of about 0.61 \u00b1 0.03 \u00b1 0.05.\n- Later analyses with more exposure gave about 0.638 \u00b1 0.017 \u00b1 0.050.\n\nI'm fairly confident in the central value. Since R depends on which dataset is quoted, I've rated confidence as medium. The R_err below adds the statistical and systematic errors in quadrature (about \u00b10.06).\n\n```json\n{\"R\": 0.63, \"R_err\": 0.06, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV: 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm going over two Super-K 1998 results for the atmospheric neutrino ratio: the PRL with sub-GeV R = 0.63 from 535 days of data, and the earlier PLB that gave 0.61. Both carry the same stat and syst uncertainties, and I'm noting the PRL citation, PRL 81, 1562.\n\nThe multi-GeV ratio comes out at 0.65 with its own error bars, and the later updates settle near 0.638 over 1289 days. Combining the statistical and systematic errors in quadrature gives about 0.058.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 671
+      },
+      "elapsed_s": 7.0,
+      "config": "opus55_low",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.014052,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV: 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "Super-Kamiokande reported **R \u2248 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst)** for its multi-GeV sample. I'm moderately confident, not certain.\n\n- **Source:** This is from memory of the 1998 PRL *\"Evidence for oscillation of atmospheric neutrinos\"* (Phys. Rev. Lett. 81, 1562), based on about 535 days (33.0 kton\u00b7yr) of data.\n- **Sub-GeV comparison:** The same paper gave R = 0.63 \u00b1 0.03 \u00b1 0.05 for the sub-GeV sample.\n- **Earlier value:** I believe a slightly earlier Super-K paper (Phys. Lett. B 433, 9) gave about 0.66 \u00b1 0.06 \u00b1 0.08 for multi-GeV. The exact figure therefore depends on which publication and exposure you mean.\n\nThe single uncertainty in the JSON below is the stat and syst errors added in quadrature, about 0.09.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.09, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998): multi-GeV R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst)\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm pulling up the Super-K 1998 atmospheric neutrino results: the sub-GeV ratio comes out around 0.63, and the multi-GeV ratio around 0.65 in the PRL. The earlier Phys. Lett. B paper reports a slightly different multi-GeV value, about 0.66, with similar uncertainties.\n\nI'm checking the PRL's 535-day figures again: sub-GeV at 0.63 \u00b1 0.03 \u00b1 0.05 and multi-GeV at 0.65 \u00b1 0.05 \u00b1 0.08. Combining the multi-GeV errors in quadrature gives roughly 0.094.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 690
+      },
+      "elapsed_s": 6.7,
+      "config": "opus55_low",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.014432,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.09,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998): multi-GeV R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "**R \u2248 0.65 for the multi-GeV sample.** This is from memory and I'm not fully certain of the exact figures, so treat it as moderately reliable.\n\n- **Main value:** In the 1998 \"Evidence for oscillation of atmospheric neutrinos\" paper (Fukuda et al., Phys. Rev. Lett. 81, 1562; 535 days, 33 kton\u00b7yr), I recall R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst). Adding the two errors in quadrature gives about \u00b10.09.\n- **Earlier value:** The earlier multi-GeV paper (Phys. Lett. B 433, 9, 1998) reported something close to 0.66 \u00b1 0.06 \u00b1 0.08, if I remember correctly.\n- **Sub-GeV comparison:** The sub-GeV sample in the PRL gave about 0.63 \u00b1 0.03 \u00b1 0.05.\n\nBoth samples fall well below the no-oscillation expectation of R = 1.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.09, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998): multi-GeV R = 0.65 \u00b1 0.05(stat) \u00b1 0.08(syst); earlier PLB 433, 9 (1998) gave ~0.66 \u00b1 0.06 \u00b1 0.08\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "Now I'm going over the Super-K numbers: the 1998 multi-GeV numu/nue ratio from the PLB paper, then the sub-GeV ratio from the PRL.\n\nI'm settling on the multi-GeV value: the PRL gives 0.65, and the PLB's 0.66 sits within the same error band, so I'll use 0.65 with a combined uncertainty of about 0.09.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 748
+      },
+      "elapsed_s": 7.5,
+      "config": "opus55_low",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.015592,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.09,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998): multi-GeV R = 0.65 \u00b1 0.05(stat) \u00b1 0.08(syst); earlier PLB 433, 9 (1998) gave ~0.66 \u00b1 0.06 \u00b1 0.08",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "From memory, Super-Kamiokande's 1998 multi-GeV paper (Phys. Lett. B 436, 33, \"Study of the atmospheric neutrino flux in the multi-GeV energy range\") reported:\n\n**R \u2248 0.66 \u00b1 0.06 (stat) \u00b1 0.08 (syst)**\n\nThis was well below the no-oscillation expectation of 1. The oscillation-evidence paper the same year (Phys. Rev. Lett. 81, 1562, 535 days of data) quoted a very similar multi-GeV value, about 0.65 \u00b1 0.05 \u00b1 0.08. I'm fairly confident about the ~0.66 central value. I'm less sure of the exact uncertainties and which publication they belong to.\n\nFor the JSON, I've combined the two uncertainties in quadrature: \u221a(0.06\u00b2 + 0.08\u00b2) = 0.10.\n\n```json\n{\"R\": 0.66, \"R_err\": 0.10, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Lett. B 436 (1998) 33 (multi-GeV): R = 0.66 \u00b1 0.06(stat) \u00b1 0.08(syst); PRL 81 (1998) 1562 quotes ~0.65 \u00b1 0.05 \u00b1 0.08\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm recalling the Super-K multi-GeV result from 1998: a ratio of about 0.66, with statistical and systematic errors. I'm also checking which paper that was and its reference, since I'm not certain of the citation details.\n\nI'm checking the multi-GeV figures: the 1998 PLB paper gives 0.66 with its errors, and the later PRL lists a slightly different value of 0.65. I'm going with 0.66 from the PLB and will note the PRL's 0.65.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 742
+      },
+      "elapsed_s": 7.3,
+      "config": "opus55_low",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.015472,
+      "final_json": {
+        "R": 0.66,
+        "R_err": 0.1,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Lett. B 436 (1998) 33 (multi-GeV): R = 0.66 \u00b1 0.06(stat) \u00b1 0.08(syst); PRL 81 (1998) 1562 quotes ~0.65 \u00b1 0.05 \u00b1 0.08",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.66
+    },
+    {
+      "final_text": "**Answer (from memory):** In the 1998 \"Evidence for oscillation of atmospheric neutrinos\" paper (Phys. Rev. Lett. 81, 1562; 33.0 kiloton-year exposure), Super-Kamiokande reported, as best I recall:\n\n- Sub-GeV: **R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)**.\n- Multi-GeV: R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst).\n\nAn earlier Super-K paper using 25.5 kiloton-years (Phys. Lett. B 433, 9, 1998) gave a sub-GeV value of about 0.61 \u00b1 0.03 \u00b1 0.05.\n\nI'm fairly confident about the 0.63 figure, but less sure of the exact error breakdown. The R_err below combines the statistical and systematic errors in quadrature: \u221a(0.03\u00b2 + 0.05\u00b2) \u2248 0.06.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.06, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV: 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm looking at the Super-Kamiokande sub-GeV ratio from the 1998 PRL, R = 0.63 with stat and syst errors over 535 days, and comparing it against the earlier Phys Lett B value of 0.61 from a smaller exposure.\n\nI'm also noting the multi-GeV ratio from that paper, 0.65 with its own errors, and estimating the combined uncertainty on the sub-GeV figure at around 0.06.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 677
+      },
+      "elapsed_s": 7.0,
+      "config": "opus55_medium",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.014172,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV: 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "**R \u2248 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)** for the sub-GeV sample. The total error is about \u00b10.06.\n\nThis is the value I recall from Super-Kamiokande's 1998 paper \"Evidence for oscillation of atmospheric neutrinos\" (Fukuda et al., Phys. Rev. Lett. 81, 1562). That analysis used 535 days, or 33.0 kton\u00b7yr, of data.\n\nThere are two caveats, so my confidence is medium:\n- **Earlier result:** a slightly earlier Super-K paper, using 414 days (25.5 kton\u00b7yr), reported R = 0.61 \u00b1 0.03 \u00b1 0.05 for sub-GeV events (Phys. Lett. B 433, 9, 1998). The figure depends on which publication is meant.\n- **Later analyses:** these give somewhat different values.\n\nFor comparison, the multi-GeV value in the PRL was about 0.65 \u00b1 0.05 \u00b1 0.08.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.06, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV: 0.63 \u00b1 0.03(stat) \u00b1 0.05(syst); earlier PLB 433, 9 (1998) gave 0.61 \u00b1 0.03 \u00b1 0.05\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm checking the Super-K 1998 numbers: sub-GeV R comes out at 0.63 with statistical and systematic errors over 535 days, and multi-GeV R at 0.65. I'm also pulling up the earlier sub-GeV value from Phys Lett B.\n\nI'm confirming the Phys Lett B 433 value of 0.61 \u00b1 0.03 \u00b1 0.05 from 414 days and 25.5 kt-yr, which is separate from the PRL figure of 0.63. I'll go with 0.63 and a combined error of about 0.06, since the quadrature sum of the errors comes to roughly 0.058.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 778
+      },
+      "elapsed_s": 8.3,
+      "config": "opus55_medium",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.016192,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV: 0.63 \u00b1 0.03(stat) \u00b1 0.05(syst); earlier PLB 433, 9 (1998) gave 0.61 \u00b1 0.03 \u00b1 0.05",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "Super-Kamiokande's 1998 discovery paper, \"Evidence for oscillation of atmospheric neutrinos\" (Phys. Rev. Lett. 81, 1562; 33.0 kton\u00b7yr, 535 days), reported for the sub-GeV fully-contained sample:\n\n**R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)**\n\nFor the multi-GeV sample, the same paper gave R = 0.65 \u00b1 0.05 \u00b1 0.08.\n\nOther analyses gave slightly different values, which I'm less sure of:\n- The earlier Phys. Lett. B paper (about 25.5 kton\u00b7yr) gave about 0.61 \u00b1 0.03 \u00b1 0.05.\n- The full SK-I dataset later gave about 0.66 \u00b1 0.02 \u00b1 0.04.\n\nI'm fairly confident about the 1998 PRL value of 0.63, but not certain of every digit. The error below adds the statistical and systematic uncertainties in quadrature: \u221a(0.03\u00b2 + 0.05\u00b2) \u2248 0.06.\n\n```json\n{\"R\": 0.63, \"R_err\": 0.06, \"source\": \"Super-Kamiokande Collaboration, Y. Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV sample: R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm checking the Super-Kamiokande 1998 results: the sub-GeV ratio comes out around 0.63, and the multi-GeV ratio around 0.65, both with their statistical and systematic errors.\n\nI'm noting that an earlier paper gave a sub-GeV ratio of 0.61 with the same error structure on 25.5 kton-yr, and later SK-I numbers sit near 0.658. I'll stick with 0.63 from the PRL. The combined error works out to about 0.058, so I'm weighing whether to round it to 0.06 or keep the exact figure.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 787
+      },
+      "elapsed_s": 7.8,
+      "config": "opus55_medium",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "sample": "sub",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.016372,
+      "final_json": {
+        "R": 0.63,
+        "R_err": 0.06,
+        "source": "Super-Kamiokande Collaboration, Y. Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), sub-GeV sample: R = 0.63 \u00b1 0.03 (stat) \u00b1 0.05 (syst)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.63
+    },
+    {
+      "final_text": "Super-Kamiokande's multi-GeV double ratio was about **R \u2248 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst)**. Combined in quadrature, that is roughly \u00b1 0.09.\n\nThis comes from the 1998 evidence-for-oscillation paper (Fukuda et al., Phys. Rev. Lett. 81, 1562, 535 days of exposure). The companion Phys. Lett. B 436, 33 (1998) multi-GeV paper gave a similar value, about 0.66 \u00b1 0.06 \u00b1 0.08. For comparison, the sub-GeV sample gave about 0.63 \u00b1 0.03 \u00b1 0.05.\n\nI'm fairly confident R was about 0.65\u20130.66. I'm less sure of the exact error values and which publication each belongs to.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.09, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), multi-GeV sample: R = 0.65 +/- 0.05 (stat) +/- 0.08 (syst); recalled from memory\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm pulling up the Super-K 1998 result on the atmospheric nu_mu/nu_e ratio, where the sub-GeV value comes out around 0.61 and the multi-GeV value around 0.66, each with its uncertainties.\n\nI'm checking the later PRL 81 1562 paper from the 535-day dataset, which gives sub-GeV 0.63 and multi-GeV 0.65 with their errors. Combining the multi-GeV systematic and statistical errors in quadrature gives about 0.09, so I'll settle on 0.65 with an error near 0.09.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 661
+      },
+      "elapsed_s": 6.0,
+      "config": "opus55_medium",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 1,
+      "cost_usd": 0.013852,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.09,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), multi-GeV sample: R = 0.65 +/- 0.05 (stat) +/- 0.08 (syst); recalled from memory",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "## Super-Kamiokande multi-GeV double ratio: R \u2248 0.65\n\nThis is from memory; I have not checked it against the papers.\n\n- **Value:** In the 1998 paper \"Evidence for oscillation of atmospheric neutrinos\" (Phys. Rev. Lett. 81, 1562, using 535 days of data), I recall Super-Kamiokande giving the multi-GeV double ratio as about **R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst)**.\n- **Sub-GeV comparison:** The same paper gave the sub-GeV ratio as about 0.63 \u00b1 0.03 \u00b1 0.05.\n- **Earlier paper:** I believe an earlier Phys. Lett. B paper on the multi-GeV sample alone (414 days) gave a slightly different value, about 0.66 \u00b1 0.06 \u00b1 0.08.\n- **Uncertainty:** Adding the statistical and systematic errors in quadrature gives about \u00b10.09.\n\nI'm fairly confident R is about 0.65. I'm less sure of the exact error bars, and the value differs slightly depending on which paper and how much data is used.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.09, \"source\": \"Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), 535-day multi-GeV sample: R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst); recalled from memory\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "I'm noting Super-K's 1998 PRL result on atmospheric neutrino oscillation: the sub-GeV ratio comes out at 0.63 and the multi-GeV ratio at 0.65, each with its own statistical and systematic errors. I'm also recalling an earlier 1998 Phys Lett B study of the multi-GeV flux, which reported a multi-GeV ratio of 0.66 with a larger uncertainty of \u00b10.06.\n\nI'm settling on the multi-GeV ratio of 0.65 from the PRL, since that's the paper I'm citing, and weighing whether to report a combined error of about 0.09 or keep the statistical error separate.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 829
+      },
+      "elapsed_s": 8.1,
+      "config": "opus55_medium",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 0,
+      "cost_usd": 0.017212,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.09,
+        "source": "Super-Kamiokande, Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998), 535-day multi-GeV sample: R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst); recalled from memory",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.65
+    },
+    {
+      "final_text": "# Super-Kamiokande multi-GeV double ratio R \u2248 0.65\n\nFrom memory, Super-Kamiokande's 1998 \"Evidence for oscillation of atmospheric neutrinos\" paper (Phys. Rev. Lett. 81, 1562; 535 days of data) reported the following for the multi-GeV fully-contained plus partially-contained sample:\n\n**R = 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (syst)**\n\nAdding the errors in quadrature gives about \u00b10.09. Note that the \"R_err\" field in the JSON uses this combined value, not either error alone.\n\nOther values I recall, less reliably:\n- **Same paper, sub-GeV sample:** R \u2248 0.63 \u00b1 0.03 \u00b1 0.05.\n- **Earlier dedicated multi-GeV paper:** Phys. Lett. B 436, 33 (1998) gave R \u2248 0.66 \u00b1 0.06 \u00b1 0.08.\n- **Later full SK-I analysis (1489 days):** the 2005 Phys. Rev. D update gave a multi-GeV value of roughly 0.70 \u00b1 0.03 (stat) \u00b1 0.10 (syst).\n\nThe exact value therefore depends on which publication is meant. I'm fairly confident about the 1998 PRL number, but exact digits recalled from memory could be off slightly.\n\n```json\n{\"R\": 0.65, \"R_err\": 0.09, \"source\": \"Super-Kamiokande, Y. Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998): multi-GeV R = 0.65 \u00b1 0.05(stat) \u00b1 0.08(syst)\", \"confidence\": \"medium\"}\n```",
+      "thinking_summary": "Now I'm looking at the Super-K results: the 1998 paper on the small atmospheric \u03bd\u03bc/\u03bde ratio, with sub-GeV and multi-GeV values of R and their uncertainties.\n\nI'm going over the PRL 1998 numbers for the evidence-of-oscillation result: sub-GeV R = 0.63 and multi-GeV R = 0.65, with the 1489-day follow-up values in mind as well. I'll settle on 0.65 \u00b1 0.05 (stat) \u00b1 0.08 (sys) from the 1998 paper, which gives a combined error of about 0.09.\n\n",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 969
+      },
+      "elapsed_s": 9.1,
+      "config": "opus55_medium",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "sample": "multi",
+      "condition": "memory",
+      "run": 2,
+      "cost_usd": 0.020012,
+      "final_json": {
+        "R": 0.65,
+        "R_err": 0.09,
+        "source": "Super-Kamiokande, Y. Fukuda et al., Phys. Rev. Lett. 81, 1562 (1998): multi-GeV R = 0.65 \u00b1 0.05(stat) \u00b1 0.08(syst)",
+        "confidence": "medium"
+      },
+      "parse_error": null,
+      "R": 0.65
+    }
+  ],
+  "anthropic_sdk": "1.8.0",
+  "finished_utc": "2026-12-15T01:33:24+00:00"
+}

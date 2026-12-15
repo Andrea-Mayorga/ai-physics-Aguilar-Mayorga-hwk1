@@ -1,7 +1,7 @@
 # Run from this folder. PYTHON can be overridden: make reproduce PYTHON=/path/to/python
 PYTHON ?= python
 
-.PHONY: reproduce test server-test agent agent-dry analysis pipeline pipeline-refresh baseline notebook clean
+.PHONY: reproduce test server-test agent agent-dry analysis open open-memory open-analysis pipeline pipeline-refresh baseline notebook clean
 
 reproduce:  ## Verify inputs, compute R (layer C), compare with P, write results/
 	PYTHONPATH=src $(PYTHON) -m atmflux.reproduce
@@ -20,6 +20,15 @@ agent:  ## Layer A: 15 templates x 3 runs with the MCP tools (needs ANTHROPIC_AP
 
 analysis:  ## Layer A vs C and baselines: Wilson interval, failure classes, key figure (no API)
 	PYTHONPATH=src $(PYTHON) -m atmflux.analyze_agent
+
+open:  ## Part 2 (exploratory): open task, real + hidden counterfactual, 6 model/effort configs (API)
+	PYTHONPATH=src $(PYTHON) -m atmflux.open_task
+
+open-memory:  ## Part 2: memory probe, no tools, same 6 configs (API)
+	PYTHONPATH=src $(PYTHON) -m atmflux.open_task --memory
+
+open-analysis:  ## Part 2: choices, consistency, counterfactual tracking, figures (no API)
+	PYTHONPATH=src $(PYTHON) -m atmflux.analyze_open
 
 pipeline:  ## Data ingestion: verify raw cache (download only if needed), SQLite cache, provenance
 	PYTHONPATH=src $(PYTHON) -m atmflux.data_pipeline_aguilar_mayorga

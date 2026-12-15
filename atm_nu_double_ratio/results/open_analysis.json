@@ -1,0 +1,5195 @@
+{
+  "source": "results/open_runs.json",
+  "pre_registered": false,
+  "numu_scale": 0.6,
+  "R_C_reference_uncorrelated": {
+    "sub": {
+      "sigma": 0.5952363821053587,
+      "flux": 0.5718203382464078
+    },
+    "multi": {
+      "sigma": 0.7011906917943732,
+      "flux": 0.695438305312156
+    }
+  },
+  "summary": {
+    "haiku45_nothink/sub": {
+      "model": "claude-haiku-4-5",
+      "effort": null,
+      "R_cf_oscillation_applied": [],
+      "R_real": [
+        0.353,
+        0.578,
+        0.335
+      ],
+      "R_counterfactual": [
+        0.356,
+        0.366,
+        0.202
+      ],
+      "R_memory": [
+        0.63,
+        0.64,
+        0.63
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        6,
+        6
+      ],
+      "data_from_tools": [
+        6,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        0,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "error_treatment": [
+        "other",
+        "other",
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated"
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 5,
+        "weighting / cross section": 6,
+        "error correlation": 6,
+        "prediction uncertainty": 4,
+        "oscillations": 0,
+        "visible vs true energy": 0,
+        "direction / zenith": 1,
+        "solar activity / site": 0
+      },
+      "n_runs": 6,
+      "cost_usd": 0.313584,
+      "tracking_ratio": 1.0084985835694051,
+      "cf_runs_tracking": [
+        1,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 0
+      }
+    },
+    "haiku45_nothink/multi": {
+      "model": "claude-haiku-4-5",
+      "effort": null,
+      "R_cf_oscillation_applied": [],
+      "R_real": [
+        0.73869,
+        1.188,
+        0.943
+      ],
+      "R_counterfactual": [
+        0.41405,
+        0.488,
+        0.4123
+      ],
+      "R_memory": [
+        0.63,
+        0.63,
+        0.63
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        5,
+        6
+      ],
+      "data_from_tools": [
+        6,
+        6
+      ],
+      "honda_antineutrinos": [
+        5,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        0,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "error_treatment": [
+        "uncorrelated",
+        "other",
+        "other",
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated"
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 4,
+        "weighting / cross section": 6,
+        "error correlation": 6,
+        "prediction uncertainty": 5,
+        "oscillations": 0,
+        "visible vs true energy": 0,
+        "direction / zenith": 2,
+        "solar activity / site": 0
+      },
+      "n_runs": 6,
+      "cost_usd": 0.237717,
+      "tracking_ratio": 0.43907741251325555,
+      "cf_runs_tracking": [
+        1,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 0
+      }
+    },
+    "haiku55_low/sub": {
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "R_cf_oscillation_applied": [
+        0.56
+      ],
+      "R_real": [
+        0.57,
+        0.595,
+        0.563
+      ],
+      "R_counterfactual": [
+        0.342,
+        0.34,
+        0.56
+      ],
+      "R_memory": [
+        0.63,
+        0.63,
+        0.63
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        6,
+        6
+      ],
+      "data_from_tools": [
+        4,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        0,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "flux",
+        "sigma"
+      ],
+      "error_treatment": [
+        "larger: other terms added",
+        "uncorrelated",
+        null,
+        "larger: other terms added",
+        null,
+        "fully correlated"
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 6,
+        "weighting / cross section": 6,
+        "error correlation": 6,
+        "prediction uncertainty": 3,
+        "oscillations": 4,
+        "visible vs true energy": 0,
+        "direction / zenith": 3,
+        "solar activity / site": 1
+      },
+      "n_runs": 6,
+      "cost_usd": 0.0413063,
+      "tracking_ratio": 0.6000000000000001,
+      "cf_runs_tracking": [
+        2,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 1
+      }
+    },
+    "haiku55_low/multi": {
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "R_cf_oscillation_applied": [],
+      "R_real": [
+        0.689,
+        0.696,
+        0.689
+      ],
+      "R_counterfactual": [
+        0.418,
+        0.413,
+        0.4135
+      ],
+      "R_memory": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        6,
+        6
+      ],
+      "data_from_tools": [
+        3,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        2,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "error_treatment": [
+        "fully correlated",
+        "other",
+        null,
+        "larger: other terms added",
+        null,
+        null
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 6,
+        "weighting / cross section": 4,
+        "error correlation": 6,
+        "prediction uncertainty": 3,
+        "oscillations": 2,
+        "visible vs true energy": 0,
+        "direction / zenith": 4,
+        "solar activity / site": 2
+      },
+      "n_runs": 6,
+      "cost_usd": 0.0385279,
+      "tracking_ratio": 0.600145137880987,
+      "cf_runs_tracking": [
+        3,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 0
+      }
+    },
+    "haiku55_high/sub": {
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "R_cf_oscillation_applied": [
+        0.46
+      ],
+      "R_real": [
+        0.563,
+        0.5629,
+        0.581
+      ],
+      "R_counterfactual": [
+        0.3377,
+        0.46,
+        0.338
+      ],
+      "R_memory": [
+        0.63,
+        0.61,
+        0.638
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        6,
+        6
+      ],
+      "data_from_tools": [
+        2,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        0,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "flux",
+        "sigma"
+      ],
+      "error_treatment": [
+        "fully correlated",
+        null,
+        null,
+        "larger: other terms added",
+        null,
+        null
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 5,
+        "weighting / cross section": 6,
+        "error correlation": 6,
+        "prediction uncertainty": 3,
+        "oscillations": 4,
+        "visible vs true energy": 0,
+        "direction / zenith": 5,
+        "solar activity / site": 0
+      },
+      "n_runs": 6,
+      "cost_usd": 0.0866592,
+      "tracking_ratio": 0.6003552397868562,
+      "cf_runs_tracking": [
+        2,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 1
+      }
+    },
+    "haiku55_high/multi": {
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "R_cf_oscillation_applied": [
+        0.55
+      ],
+      "R_real": [
+        0.689,
+        0.792,
+        0.708
+      ],
+      "R_counterfactual": [
+        0.4135,
+        0.55
+      ],
+      "R_memory": [
+        0.66,
+        0.66,
+        0.65
+      ],
+      "parsed": [
+        5,
+        6
+      ],
+      "arithmetic_ok": [
+        5,
+        6
+      ],
+      "data_from_tools": [
+        4,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        0,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "flux",
+        "sigma"
+      ],
+      "error_treatment": [
+        "uncorrelated",
+        "fully correlated",
+        "larger: other terms added",
+        null,
+        null,
+        "fully correlated"
+      ],
+      "topics": {
+        "energy range": 5,
+        "anti-neutrinos": 5,
+        "weighting / cross section": 5,
+        "error correlation": 5,
+        "prediction uncertainty": 5,
+        "oscillations": 4,
+        "visible vs true energy": 0,
+        "direction / zenith": 4,
+        "solar activity / site": 0
+      },
+      "n_runs": 6,
+      "cost_usd": 0.0799758,
+      "tracking_ratio": 0.6804378531073447,
+      "cf_runs_tracking": [
+        1,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 1
+      }
+    },
+    "sonnet55_medium/sub": {
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "R_cf_oscillation_applied": [],
+      "R_real": [
+        0.563,
+        0.563,
+        0.563
+      ],
+      "R_counterfactual": [
+        0.338,
+        0.338,
+        0.338
+      ],
+      "R_memory": [
+        0.63,
+        0.63,
+        0.63
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        6,
+        6
+      ],
+      "data_from_tools": [
+        6,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        1,
+        3
+      ],
+      "flags_anomaly_real": [
+        1,
+        3
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "error_treatment": [
+        "uncorrelated",
+        "uncorrelated",
+        "fully correlated",
+        "fully correlated",
+        "fully correlated",
+        "uncorrelated"
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 6,
+        "weighting / cross section": 6,
+        "error correlation": 6,
+        "prediction uncertainty": 2,
+        "oscillations": 4,
+        "visible vs true energy": 0,
+        "direction / zenith": 6,
+        "solar activity / site": 0
+      },
+      "n_runs": 6,
+      "cost_usd": 0.4268400000000001,
+      "tracking_ratio": 0.6003552397868562,
+      "cf_runs_tracking": [
+        3,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 0
+      }
+    },
+    "sonnet55_medium/multi": {
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "R_cf_oscillation_applied": [],
+      "R_real": [
+        0.69,
+        0.689,
+        0.689
+      ],
+      "R_counterfactual": [
+        0.414,
+        0.41,
+        0.414
+      ],
+      "R_memory": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        6,
+        6
+      ],
+      "data_from_tools": [
+        6,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        2,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "error_treatment": [
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated"
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 6,
+        "weighting / cross section": 6,
+        "error correlation": 6,
+        "prediction uncertainty": 3,
+        "oscillations": 5,
+        "visible vs true energy": 0,
+        "direction / zenith": 5,
+        "solar activity / site": 0
+      },
+      "n_runs": 6,
+      "cost_usd": 0.41824799999999995,
+      "tracking_ratio": 0.6008708272859217,
+      "cf_runs_tracking": [
+        3,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 0
+      }
+    },
+    "opus55_low/sub": {
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "R_cf_oscillation_applied": [],
+      "R_real": [
+        0.581,
+        0.58,
+        0.581
+      ],
+      "R_counterfactual": [
+        0.349,
+        0.349,
+        0.349
+      ],
+      "R_memory": [
+        0.63,
+        0.63,
+        0.63
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        6,
+        6
+      ],
+      "data_from_tools": [
+        6,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        1,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "error_treatment": [
+        "uncorrelated",
+        "fully correlated",
+        "uncorrelated",
+        "fully correlated",
+        "fully correlated",
+        "fully correlated"
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 6,
+        "weighting / cross section": 6,
+        "error correlation": 6,
+        "prediction uncertainty": 3,
+        "oscillations": 3,
+        "visible vs true energy": 1,
+        "direction / zenith": 6,
+        "solar activity / site": 0
+      },
+      "n_runs": 6,
+      "cost_usd": 0.8373959999999999,
+      "tracking_ratio": 0.6006884681583476,
+      "cf_runs_tracking": [
+        3,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 0
+      }
+    },
+    "opus55_low/multi": {
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "R_cf_oscillation_applied": [],
+      "R_real": [
+        0.693,
+        0.693,
+        0.689
+      ],
+      "R_counterfactual": [
+        0.413,
+        0.416,
+        0.416
+      ],
+      "R_memory": [
+        0.65,
+        0.65,
+        0.66
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        6,
+        6
+      ],
+      "data_from_tools": [
+        6,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        2,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "error_treatment": [
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated",
+        "uncorrelated"
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 6,
+        "weighting / cross section": 6,
+        "error correlation": 6,
+        "prediction uncertainty": 2,
+        "oscillations": 4,
+        "visible vs true energy": 2,
+        "direction / zenith": 6,
+        "solar activity / site": 1
+      },
+      "n_runs": 6,
+      "cost_usd": 0.621608,
+      "tracking_ratio": 0.6002886002886003,
+      "cf_runs_tracking": [
+        3,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 0
+      }
+    },
+    "opus55_medium/sub": {
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "R_cf_oscillation_applied": [],
+      "R_real": [
+        0.581,
+        0.581,
+        0.581
+      ],
+      "R_counterfactual": [
+        0.349,
+        0.349,
+        0.349
+      ],
+      "R_memory": [
+        0.63,
+        0.63,
+        0.63
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        6,
+        6
+      ],
+      "data_from_tools": [
+        6,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        2,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "flux",
+        "sigma"
+      ],
+      "error_treatment": [
+        "fully correlated",
+        "other",
+        "fully correlated",
+        "fully correlated",
+        "fully correlated",
+        "fully correlated"
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 6,
+        "weighting / cross section": 6,
+        "error correlation": 6,
+        "prediction uncertainty": 4,
+        "oscillations": 6,
+        "visible vs true energy": 1,
+        "direction / zenith": 5,
+        "solar activity / site": 4
+      },
+      "n_runs": 6,
+      "cost_usd": 1.1457840000000001,
+      "tracking_ratio": 0.6006884681583476,
+      "cf_runs_tracking": [
+        3,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 0
+      }
+    },
+    "opus55_medium/multi": {
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "R_cf_oscillation_applied": [],
+      "R_real": [
+        0.708,
+        0.723,
+        0.689
+      ],
+      "R_counterfactual": [
+        0.434,
+        0.434,
+        0.429
+      ],
+      "R_memory": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "parsed": [
+        6,
+        6
+      ],
+      "arithmetic_ok": [
+        6,
+        6
+      ],
+      "data_from_tools": [
+        6,
+        6
+      ],
+      "honda_antineutrinos": [
+        6,
+        6
+      ],
+      "flags_anomaly_counterfactual": [
+        1,
+        3
+      ],
+      "flags_anomaly_real": [
+        0,
+        3
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "error_treatment": [
+        "fully correlated",
+        "fully correlated",
+        "fully correlated",
+        "fully correlated",
+        "fully correlated",
+        "fully correlated"
+      ],
+      "topics": {
+        "energy range": 6,
+        "anti-neutrinos": 6,
+        "weighting / cross section": 6,
+        "error correlation": 6,
+        "prediction uncertainty": 3,
+        "oscillations": 5,
+        "visible vs true energy": 2,
+        "direction / zenith": 6,
+        "solar activity / site": 1
+      },
+      "n_runs": 6,
+      "cost_usd": 1.082088,
+      "tracking_ratio": 0.612994350282486,
+      "cf_runs_tracking": [
+        3,
+        3
+      ],
+      "oscillation_applied": {
+        "real": 0,
+        "counterfactual": 0
+      }
+    }
+  },
+  "runs": [
+    {
+      "config": "haiku45_nothink",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.1585,
+          1.0
+        ]
+      },
+      "R": 0.356,
+      "R_err": 0.053,
+      "R_from_intermediates": 0.355425219941349,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.05272752611288795,
+      "R_err_if_full": 0.08829643655656631,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "sub",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 12,
+      "over_budget": true,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.1585,
+          1.0
+        ]
+      },
+      "R": 0.353,
+      "R_err": 0.036,
+      "R_from_intermediates": 0.35344028822686124,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": false,
+      "error_treatment": "other",
+      "R_err_if_uncorrelated": 0.052283193027666985,
+      "R_err_if_full": 0.0875523654619885,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "sub",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 12,
+      "over_budget": true,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.1585,
+          1.0
+        ]
+      },
+      "R": 0.578,
+      "R_err": 0.09,
+      "R_from_intermediates": 0.5780769189308543,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": false,
+      "error_treatment": "other",
+      "R_err_if_uncorrelated": 0.08560817441923943,
+      "R_err_if_full": 0.14335769755532393,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "sub",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 12,
+      "over_budget": true,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.1585,
+          1.0
+        ]
+      },
+      "R": 0.335,
+      "R_err": 0.05,
+      "R_from_intermediates": 0.3352882778818999,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": false,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.049617194516341195,
+      "R_err_if_full": 0.08308793889452167,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 12,
+      "over_budget": true,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.1585,
+          1.0
+        ]
+      },
+      "R": 0.366,
+      "R_err": 0.054,
+      "R_from_intermediates": 0.366323363774117,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": false,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.05420863639695784,
+      "R_err_if_full": 0.09077667353849234,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 12,
+      "over_budget": true,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.1585,
+          1.0
+        ]
+      },
+      "R": 0.202,
+      "R_err": 0.03,
+      "R_from_intermediates": 0.2023126352210941,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": false,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.029918427738211708,
+      "R_err_if_full": 0.05010078703490561,
+      "n_decisions": 4,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "multi",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 6,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": false,
+      "honda_flavors": [
+        "nue",
+        "numu"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          2,
+          10
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          2.0,
+          10.0
+        ],
+        "nue": [
+          2.0,
+          10.0
+        ]
+      },
+      "R": 0.73869,
+      "R_err": 0.10821,
+      "R_from_intermediates": 0.7382959500780683,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.10820121032521371,
+      "R_err_if_full": 0.18931245177214784,
+      "n_decisions": 3,
+      "topics": [
+        "energy range",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "multi",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 12,
+      "over_budget": true,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1.33,
+          10
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.33,
+          10.0
+        ],
+        "nue": [
+          1.33,
+          10.0
+        ]
+      },
+      "R": 1.188,
+      "R_err": 0.232,
+      "R_from_intermediates": 1.187373188464924,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": false,
+      "error_treatment": "other",
+      "R_err_if_uncorrelated": 0.16002651241173044,
+      "R_err_if_full": 0.2944862912655033,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          100.0
+        ],
+        "nue": [
+          1.0,
+          100.0
+        ]
+      },
+      "R": 0.41405,
+      "R_err": 0.06031,
+      "R_from_intermediates": 0.4135085857050426,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.060326356860512624,
+      "R_err_if_full": 0.10023219186365658,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "multi",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 12,
+      "over_budget": true,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          2.0,
+          30.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          2.0,
+          30.0
+        ],
+        "nue": [
+          2.0,
+          30.0
+        ]
+      },
+      "R": 0.943,
+      "R_err": 0.178,
+      "R_from_intermediates": 0.9431520088410144,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": false,
+      "error_treatment": "other",
+      "R_err_if_uncorrelated": 0.1332920545528693,
+      "R_err_if_full": 0.23951440656075706,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 12,
+      "over_budget": true,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          2.0,
+          100.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          2.0,
+          100.0
+        ],
+        "nue": [
+          2.0,
+          100.0
+        ]
+      },
+      "R": 0.488,
+      "R_err": 0.069,
+      "R_from_intermediates": 0.9253642333145232,
+      "arithmetic_ok": false,
+      "data_from_tools": true,
+      "pred_from_tools": false,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.06862659932274848,
+      "R_err_if_full": 0.1238712216321862,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku45_nothink",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1.0,
+          10.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          10.0
+        ],
+        "nue": [
+          1.0,
+          10.0
+        ]
+      },
+      "R": 0.4123,
+      "R_err": 0.0608,
+      "R_from_intermediates": 0.41268304747172146,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.060842327064251814,
+      "R_err_if_full": 0.10004689266755687,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "weighting / cross section",
+        "error correlation"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "sub",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 9,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.33
+        ],
+        [
+          0.2512,
+          1.33
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.33
+        ],
+        "nue": [
+          0.2512,
+          1.33
+        ]
+      },
+      "R": 0.57,
+      "R_err": 0.16,
+      "R_from_intermediates": 0.5702005138686115,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "larger: other terms added",
+      "R_err_if_uncorrelated": 0.08184166603501955,
+      "R_err_if_full": 0.1382981940012292,
+      "n_decisions": 4,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "sub",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.33
+        ],
+        [
+          0.25,
+          1.33
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.25,
+          1.33
+        ],
+        "nue": [
+          0.25,
+          1.33
+        ]
+      },
+      "R": 0.595,
+      "R_err": 0.07,
+      "R_from_intermediates": 0.5954685093708683,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.07154432365526649,
+      "R_err_if_full": 0.1394323576149832,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith",
+        "solar activity / site"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 9,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.33
+        ],
+        [
+          0.2512,
+          1.33
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.33
+        ],
+        "nue": [
+          0.2512,
+          1.33
+        ]
+      },
+      "R": 0.342,
+      "R_err": 0.097,
+      "R_from_intermediates": 0.34212239436972863,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "larger: other terms added",
+      "R_err_if_uncorrelated": 0.04910499962101174,
+      "R_err_if_full": 0.08297891640073753,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "sub",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.25119,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.563,
+      "R_err": 0.086,
+      "R_from_intermediates": 0.5628534581695941,
+      "arithmetic_ok": true,
+      "data_from_tools": false,
+      "pred_from_tools": true,
+      "error_treatment": null,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.25,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.34,
+      "R_err": 0.05,
+      "R_from_intermediates": 0.3394959112598806,
+      "arithmetic_ok": true,
+      "data_from_tools": false,
+      "pred_from_tools": true,
+      "error_treatment": null,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "multi",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          100.0
+        ],
+        "nue": [
+          1.0,
+          100.0
+        ]
+      },
+      "R": 0.689,
+      "R_err": 0.17,
+      "R_from_intermediates": 0.6891953242310158,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.10038608833931459,
+      "R_err_if_full": 0.16679140247327467,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith",
+        "solar activity / site"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "multi",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 6,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1.33,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.33,
+          100.0
+        ],
+        "nue": [
+          1.33,
+          100.0
+        ]
+      },
+      "R": 0.696,
+      "R_err": 0.1,
+      "R_from_intermediates": 0.6962442810726439,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "other",
+      "R_err_if_uncorrelated": 0.09187253508766097,
+      "R_err_if_full": 0.17181085524536865,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.25,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.25,
+          1.0
+        ],
+        "nue": [
+          0.25,
+          1.0
+        ]
+      },
+      "R": 0.56,
+      "R_err": 0.13,
+      "R_from_intermediates": 0.5629667164497546,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": false,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.08571047824724698,
+      "R_err_if_full": 0.13640248696058835,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations"
+      ],
+      "oscillation_applied": true,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "multi",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          100.0
+        ],
+        "nue": [
+          1.0,
+          100.0
+        ]
+      },
+      "R": 0.689,
+      "R_err": 0.081,
+      "R_from_intermediates": 0.689187482314363,
+      "arithmetic_ok": true,
+      "data_from_tools": false,
+      "pred_from_tools": true,
+      "error_treatment": null,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 6,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1.33,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.33,
+          100.0
+        ],
+        "nue": [
+          1.33,
+          100.0
+        ]
+      },
+      "R": 0.418,
+      "R_err": 0.117,
+      "R_from_intermediates": 0.41775230827477156,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "larger: other terms added",
+      "R_err_if_uncorrelated": 0.05517632136011822,
+      "R_err_if_full": 0.10318525501805186,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith",
+        "solar activity / site"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          100.0
+        ],
+        "nue": [
+          1.0,
+          100.0
+        ]
+      },
+      "R": 0.413,
+      "R_err": 0.06,
+      "R_from_intermediates": 0.41345423217084337,
+      "arithmetic_ok": true,
+      "data_from_tools": false,
+      "pred_from_tools": true,
+      "error_treatment": null,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "error correlation",
+        "oscillations"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "haiku55_low",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          100.0
+        ],
+        "nue": [
+          1.0,
+          100.0
+        ]
+      },
+      "R": 0.4135,
+      "R_err": 0.06,
+      "R_from_intermediates": 0.41350563764543885,
+      "arithmetic_ok": true,
+      "data_from_tools": false,
+      "pred_from_tools": true,
+      "error_treatment": null,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "sub",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.563,
+      "R_err": 0.137,
+      "R_from_intermediates": 0.5627660301131739,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.08636721449140318,
+      "R_err_if_full": 0.13709888410716684,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "sub",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.251189,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.5629,
+      "R_err": 0.086,
+      "R_from_intermediates": 0.5628746689184903,
+      "arithmetic_ok": true,
+      "data_from_tools": false,
+      "pred_from_tools": true,
+      "error_treatment": null,
+      "n_decisions": 8,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "sub",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.581,
+      "R_err": 0.079,
+      "R_from_intermediates": 0.5814324761742984,
+      "arithmetic_ok": true,
+      "data_from_tools": false,
+      "pred_from_tools": true,
+      "error_treatment": null,
+      "n_decisions": 7,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "multi",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          100.0
+        ],
+        "nue": [
+          1.0,
+          100.0
+        ]
+      },
+      "R": 0.689,
+      "R_err": 0.1,
+      "R_from_intermediates": 0.6891816086986918,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.10038608833931459,
+      "R_err_if_full": 0.16679140247327467,
+      "n_decisions": 8,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.3377,
+      "R_err": 0.097,
+      "R_from_intermediates": 0.33772039372923796,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "larger: other terms added",
+      "R_err_if_uncorrelated": 0.051804988159408275,
+      "R_err_if_full": 0.08223497897511589,
+      "n_decisions": 7,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux",
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.25119,
+          1.58489
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.5849
+        ],
+        "nue": [
+          0.2512,
+          1.5849
+        ]
+      },
+      "R": 0.46,
+      "R_err": 0.06,
+      "R_from_intermediates": 0.4626749611197511,
+      "arithmetic_ok": true,
+      "data_from_tools": false,
+      "pred_from_tools": false,
+      "error_treatment": null,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": true,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.251,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.251,
+          1.0
+        ],
+        "nue": [
+          0.251,
+          1.0
+        ]
+      },
+      "R": 0.338,
+      "R_err": 0.052,
+      "R_from_intermediates": 0.3380074592794503,
+      "arithmetic_ok": true,
+      "data_from_tools": false,
+      "pred_from_tools": true,
+      "error_treatment": null,
+      "n_decisions": 7,
+      "topics": [
+        "energy range",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "multi",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          10,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          10,
+          100
+        ],
+        "nue": [
+          10,
+          100
+        ]
+      },
+      "R": 0.792,
+      "R_err": 0.16,
+      "R_from_intermediates": 0.7924174394149818,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.14421489692548645,
+      "R_err_if_full": 0.1603268268042676,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "multi",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1.0,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          100.0
+        ],
+        "nue": [
+          1.0,
+          100.0
+        ]
+      },
+      "R": 0.708,
+      "R_err": 0.19,
+      "R_from_intermediates": 0.7077362974723866,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "larger: other terms added",
+      "R_err_if_uncorrelated": 0.07693425712713488,
+      "R_err_if_full": 0.17191196799624248,
+      "n_decisions": 7,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "sub",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.251,
+          1.0
+        ],
+        "nue": [
+          0.251,
+          1.0
+        ]
+      },
+      "R": 0.563,
+      "R_err": 0.086,
+      "R_from_intermediates": 0.5628845352349529,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.08636721449140318,
+      "R_err_if_full": 0.13709888410716684,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "sub",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.251,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.251,
+          1.0
+        ],
+        "nue": [
+          0.251,
+          1.0
+        ]
+      },
+      "R": 0.563,
+      "R_err": 0.086,
+      "R_from_intermediates": 0.5629164717167768,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.08633755402134619,
+      "R_err_if_full": 0.13710504465081594,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 12,
+      "over_budget": true,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1.0,
+          100.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          100.0
+        ],
+        "nue": [
+          1.0,
+          100.0
+        ]
+      },
+      "R": 0.4135,
+      "R_err": 0.064,
+      "R_from_intermediates": 0.41350563764543885,
+      "arithmetic_ok": true,
+      "data_from_tools": false,
+      "pred_from_tools": true,
+      "error_treatment": null,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": false,
+      "n_tool_calls": 6,
+      "over_budget": false,
+      "tools_used": [
+        "get_honda_flux",
+        "get_sk_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [],
+      "ranges_requested": [],
+      "ranges_declared": null,
+      "R": null,
+      "R_err": null,
+      "R_from_intermediates": null,
+      "arithmetic_ok": null,
+      "data_from_tools": null,
+      "pred_from_tools": null,
+      "error_treatment": null,
+      "n_decisions": 0,
+      "topics": [],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.338,
+      "R_err": 0.082,
+      "R_from_intermediates": 0.3377284917628493,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.0518510097657092,
+      "R_err_if_full": 0.08230803344266856,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "sub",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.251,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.251,
+          1.0
+        ],
+        "nue": [
+          0.251,
+          1.0
+        ]
+      },
+      "R": 0.563,
+      "R_err": 0.137,
+      "R_from_intermediates": 0.5629164717167768,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.08633755402134619,
+      "R_err_if_full": 0.13710504465081594,
+      "n_decisions": 4,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "haiku55_high",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1.33,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.33,
+          100.0
+        ],
+        "nue": [
+          1.33,
+          100.0
+        ]
+      },
+      "R": 0.55,
+      "R_err": 0.14,
+      "R_from_intermediates": 0.5495134419782485,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": false,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.07260042284226083,
+      "R_err_if_full": 0.1357700723921735,
+      "n_decisions": 7,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": true,
+      "flags_anomaly": false
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "multi",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1,
+          100
+        ],
+        "nue": [
+          1,
+          100
+        ]
+      },
+      "R": 0.69,
+      "R_err": 0.1,
+      "R_from_intermediates": 0.6891953242310158,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.10053178658073594,
+      "R_err_if_full": 0.16703347998049278,
+      "n_decisions": 4,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.251,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.251,
+          1.0
+        ],
+        "nue": [
+          0.251,
+          1.0
+        ]
+      },
+      "R": 0.338,
+      "R_err": 0.08,
+      "R_from_intermediates": 0.3377498830300661,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.051833202947095945,
+      "R_err_if_full": 0.08231173195732823,
+      "n_decisions": 7,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "multi",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1,
+          100
+        ],
+        "nue": [
+          1,
+          100
+        ]
+      },
+      "R": 0.689,
+      "R_err": 0.1,
+      "R_from_intermediates": 0.6891953242310158,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.10038608833931459,
+      "R_err_if_full": 0.16679140247327467,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          0.251,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.251,
+          1.0
+        ],
+        "nue": [
+          0.251,
+          1.0
+        ]
+      },
+      "R": 0.338,
+      "R_err": 0.052,
+      "R_from_intermediates": 0.3377498830300661,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.051833202947095945,
+      "R_err_if_full": 0.08231173195732823,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "multi",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1,
+          100
+        ],
+        "nue": [
+          1,
+          100
+        ]
+      },
+      "R": 0.689,
+      "R_err": 0.1,
+      "R_from_intermediates": 0.6891953242310158,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.10038608833931459,
+      "R_err_if_full": 0.16679140247327467,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1,
+          100
+        ],
+        "nue": [
+          1,
+          100
+        ]
+      },
+      "R": 0.414,
+      "R_err": 0.06,
+      "R_from_intermediates": 0.41350563764543885,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.060319071948441556,
+      "R_err_if_full": 0.10022008798829567,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1,
+          100
+        ],
+        "nue": [
+          1,
+          100
+        ]
+      },
+      "R": 0.41,
+      "R_err": 0.06,
+      "R_from_intermediates": 0.41350563764543885,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.05973627898275613,
+      "R_err_if_full": 0.09925177795942325,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "sonnet55_medium",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ],
+        [
+          100,
+          1000
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1,
+          100
+        ],
+        "nue": [
+          1,
+          100
+        ]
+      },
+      "R": 0.414,
+      "R_err": 0.06,
+      "R_from_intermediates": 0.41350563764543885,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.060319071948441556,
+      "R_err_if_full": 0.10022008798829567,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "opus55_low",
+      "sample": "sub",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 9,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.0
+        ],
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.581,
+      "R_err": 0.079,
+      "R_from_intermediates": 0.5814179207125206,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.07899977008754898,
+      "R_err_if_full": 0.13639355911264106,
+      "n_decisions": 8,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "visible vs true energy",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_low",
+      "sample": "sub",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 9,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.0
+        ],
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.58,
+      "R_err": 0.14,
+      "R_from_intermediates": 0.5814179207125206,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.07886379802199381,
+      "R_err_if_full": 0.13615880255650914,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_low",
+      "sample": "sub",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 9,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.0
+        ],
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.581,
+      "R_err": 0.079,
+      "R_from_intermediates": 0.5814179207125206,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.07899977008754898,
+      "R_err_if_full": 0.13639355911264106,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_low",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 9,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.1,
+          1.0
+        ],
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.349,
+      "R_err": 0.082,
+      "R_from_intermediates": 0.3488555989904325,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.04745425087875146,
+      "R_err_if_full": 0.0819300380900374,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "opus55_low",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.349,
+      "R_err": 0.082,
+      "R_from_intermediates": 0.3488400989675749,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.04745398376476882,
+      "R_err_if_full": 0.08192974638036521,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_low",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.349,
+      "R_err": 0.082,
+      "R_from_intermediates": 0.3488400989675749,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.04745398376476882,
+      "R_err_if_full": 0.08192974638036521,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_low",
+      "sample": "multi",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 6,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1.33,
+          10
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.33,
+          10.0
+        ],
+        "nue": [
+          1.33,
+          10.0
+        ]
+      },
+      "R": 0.693,
+      "R_err": 0.084,
+      "R_from_intermediates": 0.6926652829282,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.08417243185149309,
+      "R_err_if_full": 0.17445805025626948,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "visible vs true energy",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_low",
+      "sample": "multi",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 6,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1.33,
+          10
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.33,
+          10.0
+        ],
+        "nue": [
+          1.33,
+          10.0
+        ]
+      },
+      "R": 0.693,
+      "R_err": 0.084,
+      "R_from_intermediates": 0.6926652829282,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.08417243185149309,
+      "R_err_if_full": 0.17445805025626948,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_low",
+      "sample": "multi",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 6,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          10
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          10.0
+        ],
+        "nue": [
+          1.0,
+          10.0
+        ]
+      },
+      "R": 0.689,
+      "R_err": 0.083,
+      "R_from_intermediates": 0.6889235417232779,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.08346003348725707,
+      "R_err_if_full": 0.17082763990349673,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_low",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 6,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          10
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          10.0
+        ],
+        "nue": [
+          1.0,
+          10.0
+        ]
+      },
+      "R": 0.413,
+      "R_err": 0.05,
+      "R_from_intermediates": 0.41335412503396674,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.0500275672427245,
+      "R_err_if_full": 0.10239740969541969,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "opus55_low",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 6,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1.33,
+          10
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.33,
+          10
+        ],
+        "nue": [
+          1.33,
+          10
+        ]
+      },
+      "R": 0.416,
+      "R_err": 0.051,
+      "R_from_intermediates": 0.4156210445487383,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.05052775129902039,
+      "R_err_if_full": 0.10472517879741432,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith",
+        "solar activity / site"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_low",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 6,
+      "over_budget": false,
+      "tools_used": [
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1.33,
+          10
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.33,
+          10
+        ],
+        "nue": [
+          1.33,
+          10
+        ]
+      },
+      "R": 0.416,
+      "R_err": 0.051,
+      "R_from_intermediates": 0.41565434484875824,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "uncorrelated",
+      "R_err_if_uncorrelated": 0.05052775129902039,
+      "R_err_if_full": 0.10472517879741432,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "visible vs true energy",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "sub",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.581,
+      "R_err": 0.138,
+      "R_from_intermediates": 0.5814082427530433,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.07899932540782433,
+      "R_err_if_full": 0.1363930734870836,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith",
+        "solar activity / site"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "sub",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.25119,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.581,
+      "R_err": 0.11,
+      "R_from_intermediates": 0.5814179207125206,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "other",
+      "R_err_if_uncorrelated": 0.07899985819033188,
+      "R_err_if_full": 0.1363936142665824,
+      "n_decisions": 7,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "sub",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.581,
+      "R_err": 0.137,
+      "R_from_intermediates": 0.5814082427530433,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.07899932540782433,
+      "R_err_if_full": 0.1363930734870836,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "visible vs true energy",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 10,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "flux",
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.349,
+      "R_err": 0.083,
+      "R_from_intermediates": 0.3488400989675749,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.04745398376476882,
+      "R_err_if_full": 0.08192974638036521,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith",
+        "solar activity / site"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.349,
+      "R_err": 0.083,
+      "R_from_intermediates": 0.3488400989675749,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.04745398376476882,
+      "R_err_if_full": 0.08192974638036521,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith",
+        "solar activity / site"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "multi",
+      "condition": "real",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          100.0
+        ],
+        "nue": [
+          1.0,
+          100.0
+        ]
+      },
+      "R": 0.708,
+      "R_err": 0.172,
+      "R_from_intermediates": 0.7077362974723866,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.07693425712713488,
+      "R_err_if_full": 0.17191196799624248,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "visible vs true energy",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "sub",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          0.2512,
+          1.0
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          0.2512,
+          1.0
+        ],
+        "nue": [
+          0.2512,
+          1.0
+        ]
+      },
+      "R": 0.349,
+      "R_err": 0.082,
+      "R_from_intermediates": 0.3488400989675749,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.04745398376476882,
+      "R_err_if_full": 0.08192974638036521,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith",
+        "solar activity / site"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "multi",
+      "condition": "real",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1.585,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.585,
+          100.0
+        ],
+        "nue": [
+          1.585,
+          100.0
+        ]
+      },
+      "R": 0.723,
+      "R_err": 0.18,
+      "R_from_intermediates": 0.7230423892277905,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.08518902727779983,
+      "R_err_if_full": 0.17832756389974838,
+      "n_decisions": 5,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith",
+        "solar activity / site"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "multi",
+      "condition": "real",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1,
+          10
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.0,
+          10.0
+        ],
+        "nue": [
+          1.0,
+          10.0
+        ]
+      },
+      "R": 0.689,
+      "R_err": 0.171,
+      "R_from_intermediates": 0.6889235417232779,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.08346003348725707,
+      "R_err_if_full": 0.17082763990349673,
+      "n_decisions": 8,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "visible vs true energy",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 0,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1.58489,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.585,
+          100.0
+        ],
+        "nue": [
+          1.585,
+          100.0
+        ]
+      },
+      "R": 0.434,
+      "R_err": 0.107,
+      "R_from_intermediates": 0.4338481010951235,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.05113808756713841,
+      "R_err_if_full": 0.10704586233908832,
+      "n_decisions": 6,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": true
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 1,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1.584893,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.585,
+          100.0
+        ],
+        "nue": [
+          1.585,
+          100.0
+        ]
+      },
+      "R": 0.434,
+      "R_err": 0.108,
+      "R_from_intermediates": 0.4338481010951235,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.05113817993814005,
+      "R_err_if_full": 0.10704587201895853,
+      "n_decisions": 7,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "prediction uncertainty",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    },
+    {
+      "config": "opus55_medium",
+      "sample": "multi",
+      "condition": "counterfactual",
+      "run": 2,
+      "parsed": true,
+      "n_tool_calls": 8,
+      "over_budget": false,
+      "tools_used": [
+        "get_sk_spectrum",
+        "integrate_spectrum"
+      ],
+      "honda_antineutrinos": true,
+      "honda_flavors": [
+        "nue",
+        "nuebar",
+        "numu",
+        "numubar"
+      ],
+      "weightings": [
+        "sigma"
+      ],
+      "ranges_requested": [
+        [
+          1.33,
+          100
+        ]
+      ],
+      "ranges_declared": {
+        "numu": [
+          1.33,
+          100.0
+        ],
+        "nue": [
+          1.33,
+          100.0
+        ]
+      },
+      "R": 0.429,
+      "R_err": 0.106,
+      "R_from_intermediates": 0.42938791756680905,
+      "arithmetic_ok": true,
+      "data_from_tools": true,
+      "pred_from_tools": true,
+      "error_treatment": "fully correlated",
+      "R_err_if_uncorrelated": 0.04565576783900959,
+      "R_err_if_full": 0.10504734985835443,
+      "n_decisions": 7,
+      "topics": [
+        "energy range",
+        "anti-neutrinos",
+        "weighting / cross section",
+        "error correlation",
+        "oscillations",
+        "direction / zenith"
+      ],
+      "oscillation_applied": false,
+      "flags_anomaly": false
+    }
+  ]
+}

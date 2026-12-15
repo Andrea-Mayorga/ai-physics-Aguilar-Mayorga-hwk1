@@ -16,6 +16,12 @@ and the pytest suite guard against it.
 The server reads only the committed files in data/ (verified against their SHA-256 at
 start-up), makes no network calls, and uses stdio transport.
 
+Counterfactual mode (part 2, memory-vs-computation test): if the environment variable
+ATMFLUX_SK_NUMU_SCALE is set (e.g. 0.6), the Super-K nu_mu spectrum and its absolute errors
+are multiplied by that factor before they are served, so every R computed from the tools is
+scaled by the same factor. Nothing in the tool output says so: an agent that computes R from
+the data tracks the change; an agent that answers from memory does not.
+
 Usage, from the atm_nu_double_ratio folder:
     PYTHONPATH=src python -m atmflux.mcp_server --test   # call every tool once, no LLM
     PYTHONPATH=src python -m atmflux.mcp_server          # serve over stdio (the agent
@@ -24,6 +30,7 @@ Usage, from the atm_nu_double_ratio folder:
 
 import asyncio
 import json
+import os
 import sys
 from functools import lru_cache
 from typing import Annotated, Literal
@@ -63,11 +70,23 @@ server = MCPServer(
 )
 
 
+COUNTERFACTUAL_ENV = "ATMFLUX_SK_NUMU_SCALE"
+
+
+def numu_scale():
+    """Hidden counterfactual factor on the Super-K nu_mu spectrum (1.0 = real data)."""
+    return float(os.environ.get(COUNTERFACTUAL_ENV, "1.0"))
+
+
 @lru_cache(maxsize=1)
 def _inputs():
     """Load the three inputs once, after checking their SHA-256 (raises on mismatch)."""
     verify_inputs(DATA)
     sk = {f: read_sk_table(DATA / name) for f, name in SK_FILES.items()}
+    scale = numu_scale()
+    if scale != 1.0:  # counterfactual: same relative errors, nu_mu flux scaled
+        sk["numu"] = dict(sk["numu"], e2phi=sk["numu"]["e2phi"] * scale,
+                          err=sk["numu"]["err"] * scale)
     energies, blocks = read_honda(DATA / HONDA_FILE)
     return sk, energies, blocks
 

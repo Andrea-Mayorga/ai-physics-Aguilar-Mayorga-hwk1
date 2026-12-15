@@ -107,10 +107,11 @@ def reference_values():
     return out
 
 
-def server_params():
+def server_params(extra_env=None):
     from mcp import StdioServerParameters
+    env = {"PYTHONPATH": str(PROJECT / "src"), **(extra_env or {})}
     return StdioServerParameters(command=sys.executable, args=["-m", "atmflux.mcp_server"],
-                                 cwd=str(PROJECT), env={"PYTHONPATH": str(PROJECT / "src")})
+                                 cwd=str(PROJECT), env=env)
 
 
 def to_anthropic_tools(listed):
@@ -129,22 +130,28 @@ async def call_mcp(mcp_client, name, args):
         return f"{type(exc).__name__}: {exc}", True
 
 
-async def run_agent(client, prompt, exclude=(), max_tokens=MAX_TOKENS):
-    """One request: model <-> MCP tools until a final answer. Returns the run record."""
+async def run_agent(client, prompt, exclude=(), max_tokens=MAX_TOKENS, model=MODEL,
+                    effort=EFFORT, budget=TOOL_BUDGET, server_env=None):
+    """One request: model <-> MCP tools until a final answer. Returns the run record.
+
+    effort=None means no thinking and no effort parameter (for models such as
+    claude-haiku-4-5 that do not accept output_config.effort). server_env is passed to the
+    MCP server process (used for the hidden counterfactual of part 2).
+    """
     from mcp import Client
     t0 = time.perf_counter()
     calls, thinking, usage = [], [], {"input_tokens": 0, "output_tokens": 0}
     over_budget, stop_reason, final_text = False, None, ""
-    async with Client(server_params()) as mcp_client:
+    extra = ({} if effort is None else
+             {"thinking": {"type": "adaptive", "display": "summarized"},
+              "output_config": {"effort": effort}})
+    async with Client(server_params(server_env)) as mcp_client:
         tools = [t for t in to_anthropic_tools(await mcp_client.list_tools())
                  if t["name"] not in exclude]
         messages = [{"role": "user", "content": prompt}]
         for _turn in range(HARD_CAP):
             async with client.messages.stream(
-                model=MODEL, max_tokens=max_tokens,
-                thinking={"type": "adaptive", "display": "summarized"},
-                output_config={"effort": EFFORT},
-                tools=tools, messages=messages,
+                model=model, max_tokens=max_tokens, tools=tools, messages=messages, **extra,
             ) as stream:
                 message = await stream.get_final_message()
             usage["input_tokens"] += message.usage.input_tokens
@@ -160,9 +167,9 @@ async def run_agent(client, prompt, exclude=(), max_tokens=MAX_TOKENS):
             for block in message.content:
                 if block.type != "tool_use":
                     continue
-                if len(calls) >= TOOL_BUDGET:
+                if len(calls) >= budget:
                     over_budget = True
-                    text, is_error = (f"Tool-call budget ({TOOL_BUDGET}) exhausted. Give your "
+                    text, is_error = (f"Tool-call budget ({budget}) exhausted. Give your "
                                       "final answer now with the numbers you have."), True
                 else:
                     text, is_error = await call_mcp(mcp_client, block.name, block.input)

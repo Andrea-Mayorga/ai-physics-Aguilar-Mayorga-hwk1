@@ -118,7 +118,7 @@ The lab notebook [`lab_notebook_aguilar_mayorga.ipynb`](lab_notebook_aguilar_may
 
 `src/atmflux/baseline_a0.py` (`make baseline`) sends 5 requests (sub-GeV, multi-GeV and 0.1–30 GeV; σ and flux weightings) × 3 runs to `claude-opus-5-5` with effort `medium` (set explicitly) and adaptive thinking with `display: "summarized"`, **without tools or data**. Each answer must end with a JSON object (R, R_err, expression, intermediates, assumptions, source of the numbers). Everything is stored in `results/a0_baseline.json`, including the thinking summary and token usage, next to R_C for the same request. The prompts never contain published values (`test_prompts_never_contain_published_values`). `--dry-run` prints the prompts without calling the API.
 
-**Result (run of 2026-11-26 UTC, 15 calls, 8,619 input + 67,036 output tokens, about 1.4 USD):** 0 of 15 answers fall within 2 % of R_C. All 15 label their numbers as `estimated` (a self-report, not evidence of how the numbers were produced). 13 answers give R between 0.87 and 1.00; 8 of them state that the Super-K unfolded spectra are oscillation-corrected, and the other 5 take data ≈ HKKM. The 2 answers that state the spectra include oscillations give 0.69 (R_C = 0.595) and 0.72 (R_C = 0.701). The 8 statements are wrong for this paper: Richard et al. convert the unfolded event counts to flux with the oscillated HKKM11 flux at the SK site (their Eqs. 3.7–3.8), and the result agrees with the oscillated prediction, with the ν_μ deficit visible (Sec. III D, Fig. 7). Still, this is a pattern over 15 answers: the prompt does not say whether the spectra include oscillations, and this run cannot tell a wrong belief from a preference for R ≈ 1, nor computation from recall (near R_C, R_C and the published value are close). The stated uncertainties (R_err 0.06–0.15) cover the difference from R_C in only 1 of 15 answers. This run used `anthropic` SDK 1.6.0 (recorded in the JSON), not the pinned 1.8.0. Details and plot: section 4 of the lab notebook.
+**Result (run of 2026-11-26 UTC, 15 calls, 8,619 input + 67,036 output tokens, about 1.4 USD):** 0 of 15 answers fall within 2 % of R_C. All 15 label their numbers as `estimated` (a self-report, not evidence of how the numbers were produced). 13 answers give R between 0.87 and 1.00; 8 of them state that the Super-K unfolded spectra are oscillation-corrected, 4 take data ≈ HKKM without saying why, and 1 says nothing about it. The 2 answers that state the spectra include oscillations give 0.69 (R_C = 0.595) and 0.72 (R_C = 0.701). The 8 statements are wrong for this paper: Richard et al. convert the unfolded event counts to flux with the oscillated HKKM11 flux at the SK site (their Eqs. 3.7–3.8), and the result agrees with the oscillated prediction, with the ν_μ deficit visible (Sec. III D, Fig. 7). Still, this is a pattern over 15 answers: the prompt does not say whether the spectra include oscillations, and this run cannot tell a wrong belief from a preference for R ≈ 1, nor computation from recall (near R_C, R_C and the published value are close). The stated uncertainties (R_err 0.06–0.15) cover the difference from R_C in only 1 of 15 answers. This run used `anthropic` SDK 1.6.0 (recorded in the JSON), not the pinned 1.8.0. Details and plot: section 4 of the lab notebook.
 
 ## MCP server `atmflux-mcp` (the agent's tools)
 
@@ -141,7 +141,7 @@ PYTHONPATH=src python -m atmflux.mcp_server    # serve over stdio (the agent cli
 
 ```
 atm_nu_double_ratio/
-├── Makefile                 make reproduce | test | server-test | pipeline | baseline | notebook | clean
+├── Makefile                 make reproduce | test | server-test | pipeline | baseline | agent | analysis | notebook | clean
 ├── data/                    public inputs (= raw cache) + provenance.json (expected SHA-256); cache/ (SQLite, git-ignored)
 ├── results/                 outputs of make reproduce (+ numu_ratio.png from feasibility.py, a0_baseline.json)
 ├── provenance_aguilar_mayorga.json   provenance record of the last pipeline run
@@ -164,11 +164,12 @@ atm_nu_double_ratio/
 
 ## Tests
 
-`make test` runs 46 tests, none of which uses the network or the API:
+`make test` runs 51 tests, none of which uses the network or the API:
 - **Physics and R (9):** input table sizes, path-length limits, no oscillation at L = 0, ν_e agreement within 15 %, oscillation improves the ν_μ fit, R = 1 when data equal prediction, sub-GeV deficit, weighting change smaller than the error, full correlation never gives a smaller error.
 - **Reproduction (5):** documented values, C-vs-P precondition, deterministic output, rejection of a corrupted input, complete run log.
 - **Data pipeline (11):** the failure modes in the table above, no request when the cache is valid, cache equal to layer C's readers, complete provenance.
 - **A₀ script (3):** final-JSON parsing and no published value in any prompt.
+- **Agent client (5):** frozen templates, no published value in any prompt, an ideal agent reproduces C, invalid arguments reach the model as errors, scoring at 2 % of R_C.
 - **MCP server (18):** exactly three tools and none mentions R or a published value; the Super-K spectrum and the Honda flux equal what layer C reads; R composed from the tool outputs equals R_C (8 cases); the clipped range is reported; schema rejections (value outside an enum, missing `weighting`); three cross-field errors return a readable message; a round trip through a real stdio server.
 
 ## Randomness and secrets
