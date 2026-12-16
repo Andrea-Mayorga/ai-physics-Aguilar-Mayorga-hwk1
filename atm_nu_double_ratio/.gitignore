@@ -9,3 +9,9 @@ data/cache/
 
 # Presentation material and its LaTeX build files (kept local, not part of the reproducible analysis)
 presentation/
+
+# LaTeX build files of the paper (the PDF is kept)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*Notes.bib
